@@ -1,0 +1,17 @@
+# Secrets never enter the repo.
+.env
+*.env
+*_key
+*_token
+
+# The clips are generated. clips/make_clips.py rebuilds them; clips/manifest.json records their hashes.
+clips/media/
+*.mp4
+*.mov
+*.mkv
+
+# What a run leaves behind.
+work/
+
+__pycache__/
+*.pyc
