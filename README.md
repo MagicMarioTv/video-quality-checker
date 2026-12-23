@@ -52,22 +52,22 @@ On the practice set, which the rules were fitted to, it scores 19 of 19 with 2 f
 
 ## Quick start
 
-Needs Python 3.10 or later, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av` are only for making and verifying the clips, `anthropic` only for the paid explanations.
+Needs Python, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av` are only for making and verifying the clips, `anthropic` only for the paid explanations. Run so far only on Windows 11 with Python 3.14.4 and ffmpeg 9.0.1 (the Gyan full build). Making the clips needs an ffmpeg built with `flite`, the computer voice; that build has it.
 
 ```
 python clips/make_clips.py                 # make the 82 test clips (about 250 MB, a few minutes)
 python clips/verify_clips.py dev           # check the clips hold what the key says
 python -m unittest                         # 28 free tests
 python eval/score.py dev --workers 4       # score the practice set
-python -m vqc.run <folder> --out work      # check your own files, free
+python -m vqc.run clips/media/dev --out work --leave   # check a folder of videos, free
 ```
 
-A caption file is a `.srt` with the same name as the video. **Files that cannot be read are moved to `work/failed/`.** Add `--leave` to keep them where they are.
+A caption file is a `.srt` with the same name as the video. **Files that cannot be read are moved to `work/failed/`.** `--leave`, as above, keeps them where they are.
 
 Explanations by the model cost money and need `ANTHROPIC_API_KEY` set. `--cap` is the most one run may spend, in dollars:
 
 ```
-python -m vqc.run <folder> --explain claude --cap 0.05
+python -m vqc.run clips/media/dev --out work --leave --explain claude --cap 0.05
 ```
 
 ## How it works
