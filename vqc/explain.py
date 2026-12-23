@@ -1,0 +1,175 @@
+"""Step 3: explain. A model rewrites the findings for an operator.
+
+It gets the findings and nothing else: no video, no file name, no caption text.
+It gives back words. Its words cannot change a verdict, and code throws the
+answer away if it has a number in it that was not measured.
+"""
+import json
+import os
+import re
+
+MODEL = "claude-haiku-5-5"
+DOLLARS_PER_MILLION = {"input": 0.10, "output": 0.50}  # platform.claude.com, read 12/22/2026
+MAX_TOKENS = 4000
+
+NAMES = {
+    "black": "black picture", "freeze": "frozen picture", "silence": "silence",
+    "channel_silent": "one silent channel", "loudness": "loudness", "true_peak": "peak level",
+    "no_audio": "no sound track", "captions_missing": "missing captions", "caption_format": "broken caption",
+    "caption_overlap": "overlapping captions", "caption_past_end": "caption past the end",
+    "caption_speed": "caption too fast", "caption_duration": "caption length",
+    "caption_layout": "caption layout", "caption_gap": "long stretch without captions",
+}
+VERDICTS = {"fault": "fault", "person": "a person must decide"}
+
+SYSTEM = """You write short notes for a video operations desk. Software has measured a video file and decided what is wrong with it. You explain each finding to the operator on shift and suggest one next step.
+
+Rules:
+- Write one entry for every finding, with its id. Add none and leave none out.
+- Use only what the finding says. If you use a number, copy it exactly as it is written there, as digits. Do not round, convert, add up or estimate.
+- Do not name a cause as if it were known. You may suggest what to check.
+- When the verdict is "a person must decide", say what the person needs to find out. Do not say it is a fault.
+- The next step is something the operator does: look, listen, compare with the source, ask, fix, or send back. Never say a step has been done.
+- Plain words, one or two sentences for each part. No dashes as punctuation."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"entries": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"id": {"type": "string"}, "explanation": {"type": "string"}, "next_step": {"type": "string"}},
+        "required": ["id", "explanation", "next_step"], "additionalProperties": False}}},
+    "required": ["entries"], "additionalProperties": False,
+}
+
+
+class TryAgain(Exception):
+    """Something that may work on another try: a busy service, a dropped line, a rejected answer."""
+
+
+class GiveUp(Exception):
+    """Something that will not get better: a refusal, a bad key, no money left."""
+
+
+def clock(t):
+    """75.5 becomes 01:15.50"""
+    return f"{int(t // 60):02}:{t % 60:05.2f}"
+
+
+def facts(f):
+    """What the model is told about one finding."""
+    out = {"id": f["id"], "problem": NAMES[f["type"]], "verdict": VERDICTS[f["verdict"]], "what_was_seen": f["why"],
+           "measured": f["measured"]}
+    if f["start"] is not None:
+        out["starts_at"], out["ends_at"] = clock(f["start"]), clock(f["end"])
+    return out
+
+
+NUMBER_WORDS = {w: n for n, w in enumerate(
+    "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(), 2)}
+
+
+def numbers_in(text):
+    """Every number in a piece of text, as plain values. 01:15.50 counts as 75.5."""
+    found = set()
+    for minutes, rest in re.findall(r"(\d+):(\d+(?:\.\d+)?)", text):
+        found.add(round(int(minutes) * 60 + float(rest), 3))
+    for n in re.findall(r"\d+(?:\.\d+)?", re.sub(r"\d+:\d+(?:\.\d+)?", " ", re.sub(r"\bF\d+\b", " ", text))):
+        found.add(round(float(n), 3))
+    for word in re.findall(r"[a-z]+", text.lower()):
+        if word in NUMBER_WORDS:
+            found.add(float(NUMBER_WORDS[word]))
+    return found
+
+
+def problems_with(answer, findings):
+    """Check the model's answer against the measurements. An empty list means it passes."""
+    problems = []
+    entries = answer.get("entries", [])
+    ids = [e["id"] for e in entries]
+    if sorted(ids) != sorted(f["id"] for f in findings):
+        problems.append("the entries do not match the findings one to one")
+    by_id = {f["id"]: f for f in findings}
+    for e in entries:
+        if e["id"] not in by_id:
+            continue
+        text = e["explanation"] + " " + e["next_step"]
+        invented = numbers_in(text) - numbers_in(json.dumps(facts(by_id[e["id"]])))
+        if invented:
+            problems.append(f"{e['id']} uses numbers that were not measured: {sorted(invented)}")
+        if not e["explanation"].strip() or not e["next_step"].strip():
+            problems.append(f"{e['id']} has an empty part")
+        if by_id[e["id"]]["verdict"] == "person" and re.search(r"\b(is|was) a fault\b", text.lower()):
+            problems.append(f"{e['id']} calls it a fault, but a person decides that")
+    return problems
+
+
+def dollars(tokens_in, tokens_out):
+    return tokens_in * DOLLARS_PER_MILLION["input"] / 1e6 + tokens_out * DOLLARS_PER_MILLION["output"] / 1e6
+
+
+def ask_claude(system, message):
+    """One call to the real model. Gives back (text, tokens in, tokens out)."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise GiveUp("ANTHROPIC_API_KEY is not set")
+    import anthropic  # here and not at the top, so the free mode never needs it
+    client = anthropic.Anthropic(max_retries=0, timeout=60)  # our own retries, so the log counts every try
+    try:
+        reply = client.messages.create(
+            model=MODEL, max_tokens=MAX_TOKENS, system=system,
+            messages=[{"role": "user", "content": message}],
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}})
+    except (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError) as e:
+        raise TryAgain(type(e).__name__)
+    except anthropic.APIStatusError as e:
+        if e.status_code >= 500:
+            raise TryAgain(type(e).__name__)
+        raise GiveUp(type(e).__name__)
+    used = (reply.usage.input_tokens, reply.usage.output_tokens)
+    if reply.stop_reason == "refusal":
+        return None, *used
+    return "".join(b.text for b in reply.content if b.type == "text"), *used
+
+
+def explain(findings, ask, spending):
+    """One try. Adds what it cost to `spending`, then checks the answer."""
+    message = "Findings:\n" + json.dumps([facts(f) for f in findings], indent=1)
+    if spending.get("last_problems"):
+        message += "\n\nYour last answer was rejected: " + "; ".join(spending["last_problems"])
+    most = dollars(len(SYSTEM + message), MAX_TOKENS)  # a token is at least one character, so this is a safe high guess
+    if spending["dollars"] + most > spending["cap"]:
+        raise GiveUp("the spending cap was reached")
+    text, tokens_in, tokens_out = ask(SYSTEM, message)
+    spending["dollars"] += dollars(tokens_in, tokens_out)
+    spending["tokens_in"] += tokens_in
+    spending["tokens_out"] += tokens_out
+    if text is None:
+        raise GiveUp("the model refused")
+    try:
+        answer = json.loads(text)
+    except json.JSONDecodeError:
+        raise TryAgain("the answer was not readable JSON")
+    problems = problems_with(answer, findings)
+    if problems:
+        spending["last_problems"] = problems
+        raise TryAgain("rejected: " + "; ".join(problems))
+    return {e["id"]: {"explanation": e["explanation"], "next_step": e["next_step"]} for e in answer["entries"]}
+
+
+UNITS = {"_characters_per_s": "characters a second", "_lufs": "LUFS", "_dbtp": "dBTP", "_lu": "LU", "_db": "dB", "_s": "seconds"}
+
+
+def with_unit(name, value):
+    """length_s, 1.2 becomes 'length 1.2 seconds'"""
+    for ending, unit in UNITS.items():
+        if name.endswith(ending):
+            return f"{name[:-len(ending)].replace('_', ' ')} {value} {unit}"
+    return f"{name.replace('_', ' ')} {value}"
+
+
+def plain_words(f):
+    """The explanation when no model is used. Written by code, so it is always there."""
+    where = "" if f["start"] is None else f" From {clock(f['start'])} to {clock(f['end'])}."
+    numbers = ", ".join(with_unit(k, v) for k, v in f["measured"].items())
+    text = f["why"][0].upper() + f["why"][1:] + "." + where + (f" Measured: {numbers}." if numbers else "")
+    step = "Check the file here and compare it with the source." if f["verdict"] == "fault" else "Find out whether this was meant."
+    return {"explanation": text, "next_step": step}

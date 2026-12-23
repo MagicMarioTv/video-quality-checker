@@ -1,0 +1,329 @@
+{
+ "clips": {
+  "D01": {
+   "D01.mp4": "4c50413a479496d9",
+   "D01.srt": "5c23cdcd83c6dd4e"
+  },
+  "D02": {
+   "D02.mp4": "b59260f7ed2ddb6a",
+   "D02.srt": "5c23cdcd83c6dd4e"
+  },
+  "D03": {
+   "D03.mp4": "4bb7828edef49154",
+   "D03.srt": "5c23cdcd83c6dd4e"
+  },
+  "D04": {
+   "D04.mp4": "3db8ac1d343a305e",
+   "D04.srt": "5c23cdcd83c6dd4e"
+  },
+  "D05": {
+   "D05.mp4": "ece4eb94a06dd207",
+   "D05.srt": "5c23cdcd83c6dd4e"
+  },
+  "D06": {
+   "D06.mp4": "bb80c665fbef7ffa",
+   "D06.srt": "5c23cdcd83c6dd4e"
+  },
+  "D07": {
+   "D07.mp4": "b03b92c7c2e6adf3",
+   "D07.srt": "5c23cdcd83c6dd4e"
+  },
+  "D08": {
+   "D08.mp4": "60085b0b54623586",
+   "D08.srt": "5c23cdcd83c6dd4e"
+  },
+  "D09": {
+   "D09.mp4": "c12e9dacf0b71cd3",
+   "D09.srt": "5c23cdcd83c6dd4e"
+  },
+  "D10": {
+   "D10.mp4": "503204040c9926cb",
+   "D10.srt": "79115471e0093005"
+  },
+  "D11": {
+   "D11.mp4": "f6e69ecbce1b4aae",
+   "D11.srt": "5c23cdcd83c6dd4e"
+  },
+  "D12": {
+   "D12.mov": "ff38fb58a04480b6",
+   "D12.srt": "5c23cdcd83c6dd4e"
+  },
+  "D13": {
+   "D13.mp4": "a051c048fd27fa76",
+   "D13.srt": "79115471e0093005"
+  },
+  "D14": {
+   "D14.mp4": "4c50413a479496d9"
+  },
+  "D15": {
+   "D15.mp4": "4c50413a479496d9",
+   "D15.srt": "f9fdb30ce1ca20c4"
+  },
+  "D16": {
+   "D16.mp4": "4c50413a479496d9",
+   "D16.srt": "b7bcb9a45e198987"
+  },
+  "D17": {
+   "D17.mp4": "4c50413a479496d9",
+   "D17.srt": "8175673b328247ea"
+  },
+  "D18": {
+   "D18.mp4": "4c50413a479496d9",
+   "D18.srt": "23593c6d81fd2087"
+  },
+  "D19": {
+   "D19.mp4": "4c50413a479496d9",
+   "D19.srt": "6a7ffde0827c4dc9"
+  },
+  "D20": {
+   "D20.mp4": "4c50413a479496d9",
+   "D20.srt": "efa42b165823977a"
+  },
+  "D21": {
+   "D21.mp4": "f85cc5c58edfd419",
+   "D21.srt": "5c23cdcd83c6dd4e"
+  },
+  "D22": {
+   "D22.mp4": "2e4eba206babd5f6",
+   "D22.srt": "5c23cdcd83c6dd4e"
+  },
+  "D23": {
+   "D23.mp4": "461984e3f6f9826c",
+   "D23.srt": "5c23cdcd83c6dd4e"
+  },
+  "D24": {
+   "D24.mp4": "e7da135adcb7ba8d",
+   "D24.srt": "5c23cdcd83c6dd4e"
+  },
+  "D25": {
+   "D25.mp4": "60e263d27305b0bf",
+   "D25.srt": "6c85a5e61faa7a56"
+  },
+  "D26": {
+   "D26.mov": "e0844dabd9ec7eab",
+   "D26.srt": "5c23cdcd83c6dd4e"
+  },
+  "D27": {
+   "D27.mp4": "a2457c32ef4e0533",
+   "D27.srt": "5c23cdcd83c6dd4e"
+  },
+  "D28": {
+   "D28.mp4": "a95ae9ea38b327b8",
+   "D28.srt": "5c23cdcd83c6dd4e"
+  },
+  "D29": {
+   "D29.mp4": "ee83872563f0c1d0",
+   "D29.srt": "5c23cdcd83c6dd4e"
+  },
+  "D30": {
+   "D30.mp4": "c6dadabef5776e71",
+   "D30.srt": "79115471e0093005"
+  },
+  "D31": {
+   "D31.mp4": "b646b54e624f6d9f",
+   "D31.srt": "5c23cdcd83c6dd4e"
+  },
+  "D32": {
+   "D32.mp4": "a5699f2295886402",
+   "D32.srt": "5c23cdcd83c6dd4e"
+  },
+  "D33": {
+   "D33.mov": "893741eb93357268",
+   "D33.srt": "5c23cdcd83c6dd4e"
+  },
+  "D34": {
+   "D34.mp4": "090215d2cf80eb7d",
+   "D34.srt": "5c23cdcd83c6dd4e"
+  },
+  "D35": {
+   "D35.mp4": "09114f9fb8cc22a9",
+   "D35.srt": "5c23cdcd83c6dd4e"
+  },
+  "D36": {
+   "D36.mp4": "e5a8f9418a6fcf93",
+   "D36.srt": "32a6af28c1db0a17"
+  },
+  "D37": {
+   "D37.mp4": "c9012eca835bc733",
+   "D37.srt": "5c23cdcd83c6dd4e"
+  },
+  "D38": {
+   "D38.mp4": "071f295ecc5be72d"
+  },
+  "S01": {
+   "S01.mp4": "ca946c8cbe217726",
+   "S01.srt": "5c23cdcd83c6dd4e"
+  },
+  "S02": {
+   "S02.mp4": "be84df8c96116a25",
+   "S02.srt": "5c23cdcd83c6dd4e"
+  },
+  "S03": {
+   "S03.mp4": "a2285f3e787247dd",
+   "S03.srt": "5c23cdcd83c6dd4e"
+  },
+  "S04": {
+   "S04.mp4": "f6e946ce0304a097",
+   "S04.srt": "5c23cdcd83c6dd4e"
+  },
+  "S05": {
+   "S05.mp4": "57d18289e7afa629",
+   "S05.srt": "5c23cdcd83c6dd4e"
+  },
+  "S06": {
+   "S06.mp4": "3c1b35aa5a9e143a",
+   "S06.srt": "5c23cdcd83c6dd4e"
+  },
+  "S07": {
+   "S07.mp4": "527391dd0d152e7b",
+   "S07.srt": "5c23cdcd83c6dd4e"
+  },
+  "S08": {
+   "S08.mp4": "ec51bbc05b70b5b6",
+   "S08.srt": "5c23cdcd83c6dd4e"
+  },
+  "S09": {
+   "S09.mp4": "4c250ff8a5bb2777",
+   "S09.srt": "5c23cdcd83c6dd4e"
+  },
+  "S10": {
+   "S10.mp4": "aa7684e3fef57fb7",
+   "S10.srt": "5c23cdcd83c6dd4e"
+  },
+  "S11": {
+   "S11.mp4": "20b3869a04528f64",
+   "S11.srt": "6c85a5e61faa7a56"
+  },
+  "S12": {
+   "S12.mp4": "583f0b6300741848",
+   "S12.srt": "79115471e0093005"
+  },
+  "S13": {
+   "S13.mp4": "d54e5367348ad243",
+   "S13.srt": "5c23cdcd83c6dd4e"
+  },
+  "S14": {
+   "S14.mov": "66474b6d497af7f9",
+   "S14.srt": "5c23cdcd83c6dd4e"
+  },
+  "S15": {
+   "S15.mp4": "bed0dd08a40ea8e7",
+   "S15.srt": "5c23cdcd83c6dd4e"
+  },
+  "S16": {
+   "S16.mov": "4c6acf70936339ed",
+   "S16.srt": "5c23cdcd83c6dd4e"
+  },
+  "S17": {
+   "S17.mp4": "2ad2c60a3ddb5c7a",
+   "S17.srt": "5c23cdcd83c6dd4e"
+  },
+  "S18": {
+   "S18.mp4": "9e92b6044deae15f"
+  },
+  "S19": {
+   "S19.mp4": "406408a1ebc1da3e",
+   "S19.srt": "c589fda547fcc91e"
+  },
+  "S20": {
+   "S20.mp4": "ee2735a0602c60e5",
+   "S20.srt": "eee192e966bd4b99"
+  },
+  "S21": {
+   "S21.mp4": "4c50413a479496d9",
+   "S21.srt": "773a606a55fc3739"
+  },
+  "S22": {
+   "S22.mp4": "406408a1ebc1da3e",
+   "S22.srt": "538be6be3091195e"
+  },
+  "S23": {
+   "S23.mp4": "4c50413a479496d9",
+   "S23.srt": "45fb9847b6a5222c"
+  },
+  "S24": {
+   "S24.mp4": "22d03264956e1cd0",
+   "S24.srt": "c1c55ca85e920fcb"
+  },
+  "S25": {
+   "S25.mp4": "f0e88be3f7befde4",
+   "S25.srt": "5c23cdcd83c6dd4e"
+  },
+  "S26": {
+   "S26.mp4": "870a4ec2d47449b4",
+   "S26.srt": "f9fdb30ce1ca20c4"
+  },
+  "S27": {
+   "S27.mp4": "58f9bc1624bef220",
+   "S27.srt": "5c23cdcd83c6dd4e"
+  },
+  "S28": {
+   "S28.mp4": "b26e83d898d655d1",
+   "S28.srt": "5c23cdcd83c6dd4e"
+  },
+  "S29": {
+   "S29.mp4": "dd83bf2838aebd53",
+   "S29.srt": "5c23cdcd83c6dd4e"
+  },
+  "S30": {
+   "S30.mp4": "cb3fbed657ff4a65",
+   "S30.srt": "5c23cdcd83c6dd4e"
+  },
+  "S31": {
+   "S31.mp4": "7266e0fdd1a52c9d",
+   "S31.srt": "5c23cdcd83c6dd4e"
+  },
+  "S32": {
+   "S32.mp4": "4d237dfbbbcc594b",
+   "S32.srt": "5c23cdcd83c6dd4e"
+  },
+  "S33": {
+   "S33.mov": "7481e448731b0a37",
+   "S33.srt": "5c23cdcd83c6dd4e"
+  },
+  "S34": {
+   "S34.mp4": "3cb2685a1274cb0d",
+   "S34.srt": "79115471e0093005"
+  },
+  "S35": {
+   "S35.mp4": "b8e19b39a90cf483",
+   "S35.srt": "5c23cdcd83c6dd4e"
+  },
+  "S36": {
+   "S36.mp4": "a3e719c2af6d014b",
+   "S36.srt": "79115471e0093005"
+  },
+  "S37": {
+   "S37.mp4": "9de1b825ba9e4fde",
+   "S37.srt": "5c23cdcd83c6dd4e"
+  },
+  "S38": {
+   "S38.mp4": "e372f5828b33210f",
+   "S38.srt": "5c23cdcd83c6dd4e"
+  },
+  "S39": {
+   "S39.mp4": "9c63b4ccc31c3b6d",
+   "S39.srt": "5c23cdcd83c6dd4e"
+  },
+  "S40": {
+   "S40.mov": "42ff91f1f9341689",
+   "S40.srt": "5c23cdcd83c6dd4e"
+  },
+  "S41": {
+   "S41.mp4": "b1e52a6ad41973ac",
+   "S41.srt": "5d5eafded190a588"
+  },
+  "S42": {
+   "S42.mp4": "b79642a20f06ecc0",
+   "S42.srt": "5c23cdcd83c6dd4e"
+  },
+  "S43": {
+   "S43.mp4": "395dfb743057b3a6",
+   "S43.srt": "5c23cdcd83c6dd4e"
+  },
+  "S44": {
+   "S44.mp4": "e3b0c44298fc1c14"
+  }
+ },
+ "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev"
+}

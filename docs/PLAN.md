@@ -22,7 +22,7 @@ A file that cannot be read gets no verdict. It goes to the failed folder with th
 |---|---|---|---|---|
 | Black picture | ffmpeg `signalstats`: the brightest pixel in each frame | Goes black in one step while the sound carries on | Goes black in one step and the sound stops too (a planned gap or a lost signal look the same) | A fade: brightness falls in many small steps. Black at the very start or end, up to 2 seconds |
 | Frozen picture | ffmpeg `freezedetect`, plus how much changed on the frame where the hold began | A moving picture stops with no cut into the held frame | A still held longer than 10 seconds, or held from the first frame | A title card: a cut leads into the held frame, up to 10 seconds |
-| Sound drops out | Level of each channel in 10 millisecond steps | Falls to nothing in one step, for 1 second or more | Any silence over 5 seconds with a soft start | A fade down to silence. A quiet room, which is never truly silent |
+| Sound drops out | Level of each channel in 10 millisecond steps | Falls to nothing in one step, for 1 second or more | Any silence over 5 seconds with a soft start | Silence at the very start or end, up to 2 seconds. A fade down to silence. A quiet room, which is never truly silent |
 | One channel dead | The same levels, left against right | Silent for at least half the file while the other plays | Silent for a shorter stretch | |
 | Loudness | ffmpeg `ebur128`, whole file | More than 1.2 LU from -23.0 LUFS | | Inside that |
 | Peaks | ffmpeg `ebur128`, true peak | Above -0.7 dBTP | -1.0 to -0.7 dBTP, inside the meter's own error | -1.0 or lower |

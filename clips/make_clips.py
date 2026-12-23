@@ -11,6 +11,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
@@ -342,7 +343,7 @@ def make_captions(style, plan):
     elif style == "backwards":
         cues[1][0], cues[1][1] = cues[1][1], cues[1][0]
     elif style == "wide":
-        cues[1][2] = "This single caption line is much too long to fit"
+        cues[1][2] = "This one caption line is too long to fit now"
     elif style == "blink":
         cues[1][1], cues[1][2] = cues[1][0] + 0.3, "Yes."
     elif style == "three_lines":
@@ -397,22 +398,27 @@ def make(rec, folder):
     return out
 
 
+def make_one(job):
+    """One clip, start to finish. Runs in its own process."""
+    set_name, rec = job
+    folder = MEDIA / set_name
+    for old in folder.glob(rec["id"] + ".*"):
+        old.unlink()
+    make(rec, folder)
+    return rec["id"], {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:16] for f in sorted(folder.glob(rec["id"] + ".*"))}
+
+
 def main():
     wanted = set(sys.argv[1:])
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"clips": {}}
     manifest["ffmpeg"] = run(["ffmpeg", "-version"]).decode().splitlines()[0].split(" Copyright")[0]
-    for set_name, recipes in SETS.items():
-        folder = MEDIA / set_name
-        folder.mkdir(parents=True, exist_ok=True)
-        for rec in recipes:
-            if wanted and rec["id"] not in wanted:
-                continue
-            for old in folder.glob(rec["id"] + ".*"):
-                old.unlink()
-            path = make(rec, folder)
-            files = sorted(folder.glob(rec["id"] + ".*"))
-            manifest["clips"][rec["id"]] = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:16] for f in files}
-            print(rec["id"], rec["story"], f"{path.stat().st_size // 1024} KB", flush=True)
+    jobs = [(name, rec) for name, recipes in SETS.items() for rec in recipes if not wanted or rec["id"] in wanted]
+    for name in SETS:
+        (MEDIA / name).mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(max_workers=4) as pool:  # four at once: each holds a few hundred MB of frames
+        for clip, hashes in pool.map(make_one, jobs):
+            manifest["clips"][clip] = hashes
+            print("made", clip, flush=True)
     MANIFEST.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
