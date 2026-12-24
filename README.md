@@ -4,13 +4,13 @@ Give it a video and its caption file. It finds black picture, frozen picture, ba
 
 Ordinary code does the measuring and makes every decision. A language model only puts the findings into words.
 
-> **Status, 12/23/2026.** The checker is built and scored. The model step is built and tested against a fake server, but **it has not been run on the real model yet**, so there is no real cost per file and no score for the explanations. Until then the explanations are written by code.
+> **Status, 12/24/2026.** Built and scored on generated clips only. It has never been run on real footage.
 
 ## What it does
 
 ### Result on the sealed set
 
-44 generated clips, kept out of the tuning, scored once after the fixes were in ([the full record](eval/runs/)):
+44 generated clips, kept out of the tuning ([the full record](eval/runs/)). Opened first on 12/23 for the detection score, after the fixes were in, and again on 12/24 for the explanations. Measuring, rules and limits did not change in between, and the findings came out identical:
 
 | | Count |
 |---|---|
@@ -21,8 +21,22 @@ Ordinary code does the measuring and makes every decision. A language model only
 | Extra items handed to a person that did not need one | 1 |
 | Unreadable files sent to the failed folder | 2 of 2 |
 | Clips that came out completely right | 37 of 44 |
-| Time per file (20 seconds of 640 by 360 video, one desktop PC) | 0.66 seconds typical, 0.78 slowest |
-| Model cost per file | not measured yet |
+| Time to measure a file (20 seconds of 640 by 360 video, one desktop PC) | 0.66 seconds typical, 0.78 slowest |
+| Time per file with the model's explanation | 1.97 seconds typical, 9.25 slowest |
+| Model cost per file | **$0.000135** across all 44, or $0.000205 for each of the 29 that needed words |
+
+### The explanations
+
+Claude Haiku 5.5, sealed set, 29 files with 35 findings to explain:
+
+- **29 of 29 answers passed the code's check**, 26 on the first try. All three rejections were for numbers nobody measured, such as playing from 6.5 seconds when the fault starts at 7.0.
+- **I then read all 35.** None states a wrong measurement or names a cause as known. Two are misleading:
+  - S17: the whole sound track is empty, and it says "the first 20.0 seconds" are silent. The model is not told how long the file is.
+  - S16: it suggests the meter's 0.3 dB error might change the result. The peak is 0.6 dB over, so it cannot.
+- **A good explanation does not rescue a wrong finding.** All 7 false alarms were explained as clearly as the real faults.
+- This reading was done by the AI coding tool that built the checker, not by a video operator.
+
+**Cost, with the arithmetic:** 28,489 tokens in at $0.10 a million is $0.002849. 6,179 tokens out at $0.50 a million is $0.003090. Together $0.005938, for 44 files. All three paid runs, two practice and one sealed, came to $0.014455.
 
 ### Every miss
 
@@ -57,14 +71,14 @@ Needs Python, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av
 ```
 python clips/make_clips.py                 # make the 82 test clips (about 250 MB, a few minutes)
 python clips/verify_clips.py dev           # check the clips hold what the key says
-python -m unittest                         # 28 free tests
+python -m unittest                         # 29 free tests
 python eval/score.py dev --workers 4       # score the practice set
 python -m vqc.run clips/media/dev --out work --leave   # check a folder of videos, free
 ```
 
 A caption file is a `.srt` with the same name as the video. **Files that cannot be read are moved to `work/failed/`.** `--leave`, as above, keeps them where they are.
 
-Explanations by the model cost money and need `ANTHROPIC_API_KEY` set. `--cap` is the most one run may spend, in dollars:
+Explanations by the model cost money and need `ANTHROPIC_API_KEY` set, with a key that belongs to one workspace. `--cap` is the most one run may spend, in dollars:
 
 ```
 python -m vqc.run clips/media/dev --out work --leave --explain claude --cap 0.05
@@ -118,6 +132,8 @@ Checking the same file again gives the same findings and overwrites its report. 
 - **D08, a missed dropout.** The first version compared the sound just before a silence with the half second before that. The dropout began between two sentences, so it looked like a fade. Now it asks whether the sound was already close to silent. S04 is the same mistake in the picture rule, and I did not carry the fix across.
 - **D19, a wrong clip.** Its long caption line was also just over the reading speed limit, so the clip had two faults and the key had one. I shortened the line, and the clip verifier now checks captions too.
 - **The first practice score was 34 of 38 clips.** That run's record was deleted before it was committed, so this line is the only trace of it.
+- **The model said a freeze "was not planned".** In the first paid practice run, 25 of 25 answers passed the number check, and one still claimed something nobody measured (D07). Others hinted at it. The instructions now say what a fault verdict does not prove, and the second practice run had none of it. Code still cannot catch this kind of mistake.
+- **`GiveUp: AuthenticationError`, 25 times.** The first paid run had a bad API key. Every measurement and report still came out, in words written by code, at no cost.
 - **`BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.`** The clip verifier was slow enough to hit a time limit. Turning frames grey took 4.6 seconds a clip; reading the stored brightness takes 0.5.
 
 ## Limitations
@@ -133,7 +149,7 @@ Checking the same file again gives the same findings and overwrites its report. 
 
 ## Next
 
-1. Run the explanations on the real model, and report the cost per file and how many answers the check rejected.
+1. Tell the model how long the file is, so it stops writing "the first 20 seconds" (S17).
 2. Fix S04 by comparing the drop with the frame just before it, as the sound rule now does. Then score on new sealed clips, because these are used.
 3. Treat a still that fades or dissolves in as a title card (S29, S37).
 4. Bridge a one frame flicker inside a freeze (S25).
