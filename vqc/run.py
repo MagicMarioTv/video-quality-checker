@@ -48,7 +48,7 @@ def check_file(path, ask=None, spending=None, sleep=time.sleep):
     began = time.perf_counter()
     spending = spending if spending is not None else new_spending(0)
     before = dict(spending)
-    spending["last_problems"] = None
+    spending["last_problems"], spending["rejected"] = None, []
     record = {"file": path.name, "status": "checked", "findings": [], "tries": 1, "error": None,
               "explained_by": "code", "explain_tries": 0, "explain_error": None}
     try:
@@ -73,6 +73,7 @@ def check_file(path, ask=None, spending=None, sleep=time.sleep):
     for f in record["findings"]:
         f.update(words.get(f["id"]) or explain.plain_words(f))
 
+    record["rejected_answers"] = spending["rejected"]
     record["total_s"] = round(time.perf_counter() - began, 2)
     for key in ("tokens_in", "tokens_out", "dollars"):
         record[key] = round(spending[key] - before[key], 8)

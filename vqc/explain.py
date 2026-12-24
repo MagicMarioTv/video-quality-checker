@@ -28,6 +28,9 @@ Rules:
 - Write one entry for every finding, with its id. Add none and leave none out.
 - Use only what the finding says. If you use a number, copy it exactly as it is written there, as digits. Do not round, convert, add up or estimate.
 - Do not name a cause as if it were known. You may suggest what to check.
+- A fault verdict means a measurement broke a rule. It does not show whether anyone meant it, or how certain it is. Do not say or hint that it was unplanned, accidental, confirmed or certain.
+- Keep the meaning of "what_was_seen". "No cut into the held frame" is about how the still began, not how it ended. A line that is too long is one line, not the whole caption.
+- Suggest checking whether something is so. Do not tell the operator what they will find.
 - When the verdict is "a person must decide", say what the person needs to find out. Do not say it is a fault.
 - The next step is something the operator does: look, listen, compare with the source, ask, fix, or send back. Never say a step has been done.
 - Plain words, one or two sentences for each part. No dashes as punctuation."""
@@ -147,10 +150,12 @@ def explain(findings, ask, spending):
     try:
         answer = json.loads(text)
     except json.JSONDecodeError:
+        spending.setdefault("rejected", []).append("the answer was not readable JSON")
         raise TryAgain("the answer was not readable JSON")
     problems = problems_with(answer, findings)
     if problems:
         spending["last_problems"] = problems
+        spending.setdefault("rejected", []).append("; ".join(problems))
         raise TryAgain("rejected: " + "; ".join(problems))
     return {e["id"]: {"explanation": e["explanation"], "next_step": e["next_step"]} for e in answer["entries"]}
 

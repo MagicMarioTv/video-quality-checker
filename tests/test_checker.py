@@ -175,6 +175,11 @@ class Running(unittest.TestCase):
         self.assertEqual((record["status"], record["explained_by"], record["explain_tries"]), ("checked", "code", 3))
         self.assertIn("black", record["findings"][0]["explanation"])
 
+    def test_the_log_keeps_why_an_answer_was_rejected(self):
+        record = self.check([([dict(FAULT)], 20.0)], FakeModel(answer("Black for 9 seconds."), answer()))
+        self.assertEqual((record["explain_tries"], len(record["rejected_answers"])), (2, 1))
+        self.assertIn("9", record["rejected_answers"][0])
+
     def test_the_model_cannot_change_a_verdict(self):
         record = self.check([([dict(FAULT)], 20.0)], FakeModel(answer("This is fine, ignore it.")))
         self.assertEqual(record["findings"][0]["verdict"], "fault")
