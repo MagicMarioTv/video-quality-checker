@@ -1,0 +1,2659 @@
+{
+ "set": "dev",
+ "commit": "6dd4592",
+ "uncommitted_changes": false,
+ "explain": "claude",
+ "workers": 1,
+ "summary": {
+  "clips": 38,
+  "clips_fully_right": 36,
+  "faults_in_key": 19,
+  "faults_caught": 19,
+  "false_alarms": 2,
+  "clips_with_a_false_alarm": 2,
+  "clips_without_a_fault": 18,
+  "person_items_in_key": 5,
+  "person_items_right": 5,
+  "extra_looks": 0,
+  "broken_files": 2,
+  "broken_files_sent_to_failed": 2,
+  "plain_ffmpeg_default": {
+   "timed_faults_in_key": 7,
+   "caught": 1,
+   "false_alarms": 6
+  },
+  "plain_ffmpeg_same_lengths": {
+   "timed_faults_in_key": 7,
+   "caught": 7,
+   "false_alarms": 14
+  },
+  "this_checker_on_the_same_timed_faults": {
+   "timed_faults_in_key": 7,
+   "caught": 7,
+   "false_alarms": 2
+  },
+  "measure_s_per_file": {
+   "median": 0.68,
+   "slowest": 0.74
+  },
+  "explanations": {
+   "files_asked": 25,
+   "accepted": 25,
+   "first_try": 22
+  },
+  "dollars": {
+   "total": 0.004719,
+   "per_file": 0.000124,
+   "tokens_in": 24120,
+   "tokens_out": 4614
+  }
+ },
+ "clips": [
+  {
+   "id": "D01",
+   "kind": "clean",
+   "story": "Speech over a moving test pattern",
+   "status": "checked",
+   "record": {
+    "file": "D01.mp4",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 0.69,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D02",
+   "kind": "clean",
+   "story": "Speech and music at 23.976 frames a second",
+   "status": "checked",
+   "record": {
+    "file": "D02.mp4",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.02,
+    "measure_s": 0.62,
+    "rejected_answers": [],
+    "total_s": 0.62,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D03",
+   "kind": "clean",
+   "story": "Mono sound over a very slow moving picture",
+   "status": "checked",
+   "record": {
+    "file": "D03.mp4",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.61,
+    "rejected_answers": [],
+    "total_s": 0.61,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D04",
+   "kind": "fault",
+   "story": "Picture lost for 1.2 seconds, sound carries on",
+   "status": "checked",
+   "record": {
+    "file": "D04.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "black",
+      "verdict": "fault",
+      "why": "the picture went black in one step while the sound carried on",
+      "start": 6.0,
+      "end": 7.2,
+      "measured": {
+       "length_s": 1.2
+      },
+      "id": "F1",
+      "explanation": "The picture went black for 1.2 seconds, starting at 00:06.00 and ending at 00:07.20, while the sound kept playing. This is a fault verdict, so the measurement broke a rule, but it does not show why the picture went black.",
+      "next_step": "Play the section from 00:06.00 to 00:07.20 and check the picture and sound against the source file to see whether the black is in the original or came in during processing."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.68,
+    "rejected_answers": [],
+    "total_s": 4.53,
+    "tokens_in": 850,
+    "tokens_out": 156,
+    "dollars": 0.000163
+   },
+   "score": {
+    "caught": [
+     [
+      "black",
+      "fault",
+      6.0,
+      7.2
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [
+      [
+       "black",
+       "fault",
+       6.0,
+       7.2
+      ]
+     ],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [
+      [
+       "black",
+       "fault",
+       6.0,
+       7.2
+      ]
+     ],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       6.0,
+       7.2
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D05",
+   "kind": "fault",
+   "story": "Two black frames",
+   "status": "checked",
+   "record": {
+    "file": "D05.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "black",
+      "verdict": "fault",
+      "why": "the picture went black in one step while the sound carried on",
+      "start": 9.0,
+      "end": 9.08,
+      "measured": {
+       "length_s": 0.08
+      },
+      "id": "F1",
+      "explanation": "The picture went black in one step while the sound carried on. The black lasts 0.08 seconds, from 00:09.00 to 00:09.08. The software flagged this as a black picture fault.",
+      "next_step": "Look at the picture from 00:09.00 to 00:09.08 and check whether the same black appears in the source file at that point. Listen to the sound through the same moment to confirm it continues."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 2,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.65,
+    "rejected_answers": [
+     "F1 uses numbers that were not measured: [8.5, 9.5]"
+    ],
+    "total_s": 6.24,
+    "tokens_in": 1735,
+    "tokens_out": 518,
+    "dollars": 0.0004325
+   },
+   "score": {
+    "caught": [
+     [
+      "black",
+      "fault",
+      9.0,
+      9.08
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [
+      [
+       "black",
+       "fault",
+       9.0,
+       9.08
+      ]
+     ],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [
+      [
+       "black",
+       "fault",
+       9.0,
+       9.08
+      ]
+     ],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D06",
+   "kind": "fault",
+   "story": "Picture freezes for 3 seconds",
+   "status": "checked",
+   "record": {
+    "file": "D06.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "freeze",
+      "verdict": "fault",
+      "why": "a moving picture stopped, with no cut into the held frame",
+      "start": 7.0,
+      "end": 10.0,
+      "measured": {
+       "length_s": 3.0
+      },
+      "id": "F1",
+      "explanation": "From 00:07.00 to 00:10.00 a moving picture stopped and stayed on one frame, and there is no cut into that held frame. The hold lasts 3.0 seconds, so this is flagged as a fault.",
+      "next_step": "Play the clip from 00:07.00 to 00:10.00 and check whether the picture is truly stuck or just looks still, then compare the same stretch with the source file."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.7,
+    "rejected_answers": [],
+    "total_s": 2.01,
+    "tokens_in": 855,
+    "tokens_out": 154,
+    "dollars": 0.0001625
+   },
+   "score": {
+    "caught": [
+     [
+      "freeze",
+      "fault",
+      7.0,
+      10.0
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [
+      [
+       "freeze",
+       "fault",
+       7.0,
+       10.0
+      ]
+     ],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [
+      [
+       "freeze",
+       "fault",
+       7.0,
+       10.0
+      ]
+     ],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D07",
+   "kind": "fault",
+   "story": "Short freeze, 0.8 seconds",
+   "status": "checked",
+   "record": {
+    "file": "D07.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "freeze",
+      "verdict": "fault",
+      "why": "a moving picture stopped, with no cut into the held frame",
+      "start": 11.0,
+      "end": 11.8,
+      "measured": {
+       "length_s": 0.8
+      },
+      "id": "F1",
+      "explanation": "A moving picture stopped and stayed still from 00:11.00 to 00:11.80, a length of 0.8 seconds, with no cut into the held frame. This is a fault verdict on the measured freeze.",
+      "next_step": "Play the clip from 00:11.00 to 00:11.80 and compare it with the source file to see whether the still is also in the source."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 2,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.65,
+    "rejected_answers": [
+     "F1 uses numbers that were not measured: [10.5, 12.0]"
+    ],
+    "total_s": 5.92,
+    "tokens_in": 1745,
+    "tokens_out": 528,
+    "dollars": 0.0004385
+   },
+   "score": {
+    "caught": [
+     [
+      "freeze",
+      "fault",
+      11.0,
+      11.8
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [
+      [
+       "freeze",
+       "fault",
+       11.0,
+       11.8
+      ]
+     ],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [
+      [
+       "freeze",
+       "fault",
+       11.0,
+       11.8
+      ]
+     ],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D08",
+   "kind": "fault",
+   "story": "Sound drops out for 1.5 seconds under music",
+   "status": "checked",
+   "record": {
+    "file": "D08.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "silence",
+      "verdict": "fault",
+      "why": "the sound stopped in one step",
+      "start": 8.0,
+      "end": 9.5,
+      "measured": {
+       "length_s": 1.5
+      },
+      "id": "F1",
+      "explanation": "The sound cuts to silence in one step between 00:08.00 and 00:09.50, a gap measured at 1.5 seconds. This is marked as a fault because the silence broke a rule, not because anyone has confirmed why it happened.",
+      "next_step": "Play the section from 00:08.00 to 00:09.50 and listen for whether the audio drops out or was left silent on purpose, then compare it with the source file."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 2,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.68,
+    "rejected_answers": [
+     "F1 uses numbers that were not measured: [7.0, 10.0]"
+    ],
+    "total_s": 5.52,
+    "tokens_in": 1721,
+    "tokens_out": 307,
+    "dollars": 0.0003256
+   },
+   "score": {
+    "caught": [
+     [
+      "silence",
+      "fault",
+      8.0,
+      9.5
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [
+      [
+       "silence",
+       "fault",
+       8.0,
+       9.5
+      ]
+     ],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [
+      [
+       "silence",
+       "fault",
+       8.0,
+       9.5
+      ]
+     ],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D09",
+   "kind": "fault",
+   "story": "Right channel dead for the whole file",
+   "status": "checked",
+   "record": {
+    "file": "D09.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "channel_silent",
+      "verdict": "fault",
+      "why": "the right channel is silent while the other one plays",
+      "start": 0.0,
+      "end": 20.0,
+      "measured": {
+       "silent_s": 20.0
+      },
+      "id": "F1",
+      "explanation": "The right audio channel is silent for 20.0 seconds, from 00:00.00 to 00:20.00, while the left channel plays. This is marked as a fault.",
+      "next_step": "Listen to the first 20 seconds on both channels and compare with the source file to check whether the right channel should carry sound there."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 1.87,
+    "tokens_in": 851,
+    "tokens_out": 120,
+    "dollars": 0.0001451
+   },
+   "score": {
+    "caught": [
+     [
+      "channel_silent",
+      "fault",
+      0,
+      20
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D10",
+   "kind": "fault",
+   "story": "Far too loud",
+   "status": "checked",
+   "record": {
+    "file": "D10.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "loudness",
+      "verdict": "fault",
+      "why": "the file is too loud overall",
+      "start": null,
+      "end": null,
+      "measured": {
+       "loudness_lufs": -16.0,
+       "target_lufs": -23.0,
+       "difference_lu": 7.0,
+       "tolerance_lu": 1.2
+      },
+      "id": "F1",
+      "explanation": "The file measures -16.0 LUFS against a target of -23.0 LUFS, a difference of 7.0 LU, which is outside the 1.2 LU tolerance. The audio is louder than the rule allows.",
+      "next_step": "Listen to the start and middle of the file and compare it with the source or a reference at the target level before changing the gain or loudness settings."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 1.77,
+    "tokens_in": 861,
+    "tokens_out": 139,
+    "dollars": 0.0001556
+   },
+   "score": {
+    "caught": [
+     [
+      "loudness",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D11",
+   "kind": "fault",
+   "story": "Far too quiet",
+   "status": "checked",
+   "record": {
+    "file": "D11.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "loudness",
+      "verdict": "fault",
+      "why": "the file is too quiet overall",
+      "start": null,
+      "end": null,
+      "measured": {
+       "loudness_lufs": -30.0,
+       "target_lufs": -23.0,
+       "difference_lu": 7.0,
+       "tolerance_lu": 1.2
+      },
+      "id": "F1",
+      "explanation": "The file measures -30.0 LUFS against a target of -23.0 LUFS, a difference of 7.0 LU, which is outside the 1.2 LU tolerance. The overall level is too quiet by this measure.",
+      "next_step": "Play the first minute of the file and compare its volume with a reference that already meets the -23.0 LUFS target, then check whether the audio gain needs raising before delivery."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 1.76,
+    "tokens_in": 862,
+    "tokens_out": 153,
+    "dollars": 0.0001627
+   },
+   "score": {
+    "caught": [
+     [
+      "loudness",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D12",
+   "kind": "fault",
+   "story": "One peak close to full scale",
+   "status": "checked",
+   "record": {
+    "file": "D12.mov",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "true_peak",
+      "verdict": "fault",
+      "why": "the loudest peak is over the limit",
+      "start": null,
+      "end": null,
+      "measured": {
+       "true_peak_dbtp": -0.1,
+       "limit_dbtp": -1.0,
+       "meter_error_db": 0.3
+      },
+      "id": "F1",
+      "explanation": "The loudest peak in the file reads -0.1 dBTP, which is over the -1.0 dBTP limit. The meter reading may be off by 0.3 dB, so the exact margin is not certain.",
+      "next_step": "Listen to the loudest section of the file and compare it with the source mix. Check the peak limiter settings on the export chain before re-running the meter."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.65,
+    "rejected_answers": [],
+    "total_s": 1.95,
+    "tokens_in": 853,
+    "tokens_out": 140,
+    "dollars": 0.0001553
+   },
+   "score": {
+    "caught": [
+     [
+      "true_peak",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D13",
+   "kind": "fault",
+   "story": "No sound track in the file",
+   "status": "checked",
+   "record": {
+    "file": "D13.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "no_audio",
+      "verdict": "fault",
+      "why": "the file has no sound track",
+      "start": null,
+      "end": null,
+      "measured": {},
+      "id": "F1",
+      "explanation": "The file has no sound track at all. Software flagged this as a fault, so the picture will play silent.",
+      "next_step": "Compare with the source recording to confirm whether audio was ever part of it, then ask the sender for a copy that includes sound."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.5,
+    "rejected_answers": [],
+    "total_s": 1.61,
+    "tokens_in": 800,
+    "tokens_out": 99,
+    "dollars": 0.0001295
+   },
+   "score": {
+    "caught": [
+     [
+      "no_audio",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D14",
+   "kind": "fault",
+   "story": "Caption file missing",
+   "status": "checked",
+   "record": {
+    "file": "D14.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "captions_missing",
+      "verdict": "fault",
+      "why": "there is no caption file beside the video",
+      "start": null,
+      "end": null,
+      "measured": {},
+      "id": "F1",
+      "explanation": "The video has no caption file sitting beside it, so captions are missing for this file. The check flagged it as a fault because the rule requires captions to be present.",
+      "next_step": "Look in the delivery folder for a caption file with a matching name, and if none exists, ask the source team whether captions were made for this video."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 1.98,
+    "tokens_in": 803,
+    "tokens_out": 117,
+    "dollars": 0.0001388
+   },
+   "score": {
+    "caught": [
+     [
+      "captions_missing",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D15",
+   "kind": "fault",
+   "story": "Two captions on screen at once",
+   "status": "checked",
+   "record": {
+    "file": "D15.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "caption_overlap",
+      "verdict": "fault",
+      "why": "two captions are up at the same time",
+      "start": 2.19,
+      "end": 2.99,
+      "measured": {
+       "first_caption": 1,
+       "second_caption": 2,
+       "overlap_s": 0.8
+      },
+      "id": "F1",
+      "explanation": "Captions 1 and 2 are on screen together from 00:02.19 to 00:02.99, an overlap of 0.8 seconds. The software marks this as a fault because two captions are up at the same time.",
+      "next_step": "Open the caption file at 00:02.19 and check whether captions 1 and 2 should both show during that window or whether one end time needs to be moved earlier."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.67,
+    "rejected_answers": [],
+    "total_s": 1.84,
+    "tokens_in": 871,
+    "tokens_out": 144,
+    "dollars": 0.0001591
+   },
+   "score": {
+    "caught": [
+     [
+      "caption_overlap",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D16",
+   "kind": "fault",
+   "story": "Last caption runs 2 seconds past the end",
+   "status": "checked",
+   "record": {
+    "file": "D16.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "caption_past_end",
+      "verdict": "fault",
+      "why": "the caption is still up after the video ends",
+      "start": 15.5,
+      "end": 22.0,
+      "measured": {
+       "caption_number": 6,
+       "over_by_s": 2.0,
+       "video_length_s": 20.0
+      },
+      "id": "F1",
+      "explanation": "Caption 6 stays on screen after the video ends, running 2.0 seconds past the 20.0 second length. It is shown from 00:15.50 to 00:22.00.",
+      "next_step": "Open the file at 00:15.50 and check whether the caption end time should be trimmed so it stops at the video end, then compare with the source timing."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.67,
+    "rejected_answers": [],
+    "total_s": 1.85,
+    "tokens_in": 875,
+    "tokens_out": 131,
+    "dollars": 0.000153
+   },
+   "score": {
+    "caught": [
+     [
+      "caption_past_end",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D17",
+   "kind": "fault",
+   "story": "A caption too fast to read",
+   "status": "checked",
+   "record": {
+    "file": "D17.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "caption_speed",
+      "verdict": "fault",
+      "why": "the caption is too fast to read",
+      "start": 5.67,
+      "end": 7.11,
+      "measured": {
+       "caption_number": 3,
+       "reading_characters_per_s": 31.3,
+       "limit_characters_per_s": 20.0
+      },
+      "id": "F1",
+      "explanation": "Caption 3 is shown too fast to read, at 31.3 characters per second against a limit of 20.0. It runs from 00:05.67 to 00:07.11 and is a fault under the reading-speed rule.",
+      "next_step": "Play the caption from 00:05.67 to 00:07.11 and check whether the text can be read in time, then compare the wording with the source script to see if it can be shortened or the timing lengthened."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 2.05,
+    "tokens_in": 881,
+    "tokens_out": 160,
+    "dollars": 0.0001681
+   },
+   "score": {
+    "caught": [
+     [
+      "caption_speed",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D18",
+   "kind": "fault",
+   "story": "A caption ends before it starts",
+   "status": "checked",
+   "record": {
+    "file": "D18.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "caption_format",
+      "verdict": "fault",
+      "why": "the caption ends before it starts",
+      "start": 5.52,
+      "end": 3.14,
+      "measured": {
+       "caption_number": 2
+      },
+      "id": "F1",
+      "explanation": "Caption 2 is set to end at 00:03.14, which is before it starts at 00:05.52. The caption would never appear on screen as written. This is a fault in the timing.",
+      "next_step": "Open caption 2 in the subtitle editor and check its in and out times against the source timing, then correct the end time so it falls after 00:05.52."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.68,
+    "rejected_answers": [],
+    "total_s": 1.95,
+    "tokens_in": 844,
+    "tokens_out": 131,
+    "dollars": 0.0001499
+   },
+   "score": {
+    "caught": [
+     [
+      "caption_format",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D19",
+   "kind": "fault",
+   "story": "A caption line far too long",
+   "status": "checked",
+   "record": {
+    "file": "D19.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "caption_layout",
+      "verdict": "fault",
+      "why": "a caption line is too long",
+      "start": 3.14,
+      "end": 5.52,
+      "measured": {
+       "caption_number": 2,
+       "characters": 44,
+       "limit_characters": 42
+      },
+      "id": "F1",
+      "explanation": "Caption 2 has a line that is 44 characters long, and the limit is 42 characters. It runs from 00:03.14 to 00:05.52. Only this one line is too long, not the whole caption.",
+      "next_step": "Look at caption 2 on screen between 00:03.14 and 00:05.52 and check whether the line wraps or reads cleanly at that length. Compare it with the source script before you decide how to shorten it."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 2.07,
+    "tokens_in": 863,
+    "tokens_out": 160,
+    "dollars": 0.0001663
+   },
+   "score": {
+    "caught": [
+     [
+      "caption_layout",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D20",
+   "kind": "fault",
+   "story": "A caption on screen for 0.3 seconds",
+   "status": "checked",
+   "record": {
+    "file": "D20.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "caption_duration",
+      "verdict": "fault",
+      "why": "the caption is not up long enough",
+      "start": 3.14,
+      "end": 3.44,
+      "measured": {
+       "caption_number": 2,
+       "length_s": 0.3,
+       "limit_s": 0.833
+      },
+      "id": "F1",
+      "explanation": "Caption 2 is on screen for 0.3 seconds, which is below the 0.833 second minimum. It runs from 00:03.14 to 00:03.44, so it may be too brief for a viewer to read.",
+      "next_step": "Open the caption at 00:03.14 and check whether the text can be read in the time shown, then compare the timing with the source script."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 1.96,
+    "tokens_in": 868,
+    "tokens_out": 137,
+    "dollars": 0.0001553
+   },
+   "score": {
+    "caught": [
+     [
+      "caption_duration",
+      "fault",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D21",
+   "kind": "fault",
+   "story": "Black picture early, sound dropout later",
+   "status": "checked",
+   "record": {
+    "file": "D21.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "black",
+      "verdict": "fault",
+      "why": "the picture went black in one step while the sound carried on",
+      "start": 4.0,
+      "end": 5.0,
+      "measured": {
+       "length_s": 1.0
+      },
+      "id": "F1",
+      "explanation": "The picture went black for 1.0 seconds, from 00:04.00 to 00:05.00, while the sound kept playing. Check whether the black is in the source or was added during processing.",
+      "next_step": "Play the source file at 00:04.00 and compare it with the delivered file to see if the black picture is also there."
+     },
+     {
+      "type": "silence",
+      "verdict": "fault",
+      "why": "the sound stopped in one step",
+      "start": 13.01,
+      "end": 14.2,
+      "measured": {
+       "length_s": 1.19
+      },
+      "id": "F2",
+      "explanation": "The sound stopped for 1.19 seconds, from 00:13.01 to 00:14.20. The sound stopped in one step, so it was not a fade.",
+      "next_step": "Listen to the source file around 00:13.01 and compare it with the delivered file to see if the silence is also in the source."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.63,
+    "rejected_answers": [],
+    "total_s": 2.16,
+    "tokens_in": 958,
+    "tokens_out": 228,
+    "dollars": 0.0002098
+   },
+   "score": {
+    "caught": [
+     [
+      "black",
+      "fault",
+      4.0,
+      5.0
+     ],
+     [
+      "silence",
+      "fault",
+      13.0,
+      14.2
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [
+      [
+       "black",
+       "fault",
+       4.0,
+       5.0
+      ],
+      [
+       "silence",
+       "fault",
+       13.0,
+       14.2
+      ]
+     ],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [
+      [
+       "black",
+       "fault",
+       4.0,
+       5.0
+      ],
+      [
+       "silence",
+       "fault",
+       13.0,
+       14.2
+      ]
+     ],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       4.0,
+       5.0
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D22",
+   "kind": "hard",
+   "story": "Deliberate fade to black and back up",
+   "status": "checked",
+   "record": {
+    "file": "D22.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "black",
+      "verdict": "note",
+      "why": "the picture faded down gradually, which looks deliberate",
+      "start": 8.96,
+      "end": 10.04,
+      "measured": {
+       "length_s": 1.08
+      },
+      "id": "F1",
+      "explanation": "The picture faded down gradually, which looks deliberate. From 00:08.96 to 00:10.04. Measured: length 1.08 seconds.",
+      "next_step": "Find out whether this was meant."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 0.69,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "black",
+       "fault",
+       8.92,
+       10.08
+      ],
+      [
+       "freeze",
+       "fault",
+       9.0,
+       10.0
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D23",
+   "kind": "hard",
+   "story": "Title card held for 5 seconds",
+   "status": "checked",
+   "record": {
+    "file": "D23.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "freeze",
+      "verdict": "note",
+      "why": "a still came in on a cut, like a title card",
+      "start": 6.0,
+      "end": 11.0,
+      "measured": {
+       "length_s": 5.0
+      },
+      "id": "F1",
+      "explanation": "A still came in on a cut, like a title card. From 00:06.00 to 00:11.00. Measured: length 5.0 seconds.",
+      "next_step": "Find out whether this was meant."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 0.69,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       6.0,
+       11.0
+      ]
+     ],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       6.0,
+       11.0
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D24",
+   "kind": "hard",
+   "story": "Night scene, dark but moving",
+   "status": "checked",
+   "record": {
+    "file": "D24.mp4",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.58,
+    "rejected_answers": [],
+    "total_s": 0.58,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D25",
+   "kind": "hard",
+   "story": "Three second pause in speech with quiet room sound",
+   "status": "checked",
+   "record": {
+    "file": "D25.mp4",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.67,
+    "rejected_answers": [],
+    "total_s": 0.67,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D26",
+   "kind": "hard",
+   "story": "Loudness off target but inside tolerance",
+   "status": "checked",
+   "record": {
+    "file": "D26.mov",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.68,
+    "rejected_answers": [],
+    "total_s": 0.68,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D27",
+   "kind": "hard",
+   "story": "One second of black at the start and the end",
+   "status": "checked",
+   "record": {
+    "file": "D27.mp4",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.66,
+    "rejected_answers": [],
+    "total_s": 0.66,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "black",
+       "fault",
+       0.0,
+       1.0
+      ],
+      [
+       "black",
+       "fault",
+       19.0,
+       19.96
+      ],
+      [
+       "freeze",
+       "fault",
+       0.0,
+       1.0
+      ],
+      [
+       "freeze",
+       "fault",
+       19.0,
+       20.0
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D28",
+   "kind": "hard",
+   "story": "Locked off shot: nothing moves but fine grain",
+   "status": "checked",
+   "record": {
+    "file": "D28.mp4",
+    "status": "checked",
+    "findings": [],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.57,
+    "rejected_answers": [],
+    "total_s": 0.57,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D29",
+   "kind": "hard",
+   "story": "Title card dissolved in (expected to go wrong)",
+   "status": "checked",
+   "record": {
+    "file": "D29.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "freeze",
+      "verdict": "fault",
+      "why": "a moving picture stopped, with no cut into the held frame",
+      "start": 8.0,
+      "end": 13.0,
+      "measured": {
+       "length_s": 5.0
+      },
+      "id": "F1",
+      "explanation": "From 00:08.00 to 00:13.00 a moving picture stopped and stayed on one frame for 5.0 seconds, with no cut into the held frame. The check flagged this as a fault.",
+      "next_step": "Play 00:08.00 to 00:13.00 and check whether the picture is really still, then compare that stretch with the source to see if the freeze is in the source too."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.66,
+    "rejected_answers": [],
+    "total_s": 1.97,
+    "tokens_in": 855,
+    "tokens_out": 144,
+    "dollars": 0.0001575
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [
+     [
+      "freeze",
+      "fault",
+      8.0,
+      13.0
+     ]
+    ],
+    "extra_looks": []
+   },
+   "right": false,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       8.0,
+       13.0
+      ]
+     ],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       8.0,
+       13.0
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D30",
+   "kind": "hard",
+   "story": "Music fades to silence for 2 seconds and returns",
+   "status": "checked",
+   "record": {
+    "file": "D30.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "silence",
+      "verdict": "note",
+      "why": "the sound faded down gradually, which looks deliberate",
+      "start": 8.4,
+      "end": 10.61,
+      "measured": {
+       "length_s": 2.21
+      },
+      "id": "F1",
+      "explanation": "The sound faded down gradually, which looks deliberate. From 00:08.40 to 00:10.61. Measured: length 2.21 seconds.",
+      "next_step": "Find out whether this was meant."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.7,
+    "rejected_answers": [],
+    "total_s": 0.7,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "silence",
+       "fault",
+       8.376354,
+       10.644125
+      ]
+     ],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "silence",
+       "fault",
+       8.376354,
+       10.644125
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D31",
+   "kind": "hard",
+   "story": "Deliberate freeze frame (expected to go wrong)",
+   "status": "checked",
+   "record": {
+    "file": "D31.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "freeze",
+      "verdict": "fault",
+      "why": "a moving picture stopped, with no cut into the held frame",
+      "start": 14.0,
+      "end": 17.0,
+      "measured": {
+       "length_s": 3.0
+      },
+      "id": "F1",
+      "explanation": "From 00:14.00 to 00:17.00 a moving picture stopped and stayed on one frame for 3.0 seconds, with no cut into that held frame. The verdict is a fault, so the measurement broke a rule about frozen pictures.",
+      "next_step": "Play 00:14.00 to 00:17.00 and check whether the picture is truly stuck or just has very little motion. Then compare the same span with the source file to see if the still is already in the source."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.69,
+    "rejected_answers": [],
+    "total_s": 2.21,
+    "tokens_in": 855,
+    "tokens_out": 169,
+    "dollars": 0.00017
+   },
+   "score": {
+    "caught": [],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [
+     [
+      "freeze",
+      "fault",
+      14.0,
+      17.0
+     ]
+    ],
+    "extra_looks": []
+   },
+   "right": false,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       14.0,
+       17.0
+      ]
+     ],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       14.0,
+       17.0
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D32",
+   "kind": "person",
+   "story": "Hard cut to 3 seconds of black and silence",
+   "status": "checked",
+   "record": {
+    "file": "D32.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "black",
+      "verdict": "person",
+      "why": "the picture went black in one step and there was no sound either",
+      "start": 9.0,
+      "end": 12.0,
+      "measured": {
+       "length_s": 3.0
+      },
+      "id": "F1",
+      "explanation": "From 00:09.00 to 00:12.00 the picture is black and there is no sound, lasting 3.0 seconds. The checker says a person has to decide whether this is intended, so it is not yet marked as a fault.",
+      "next_step": "Play 00:09.00 to 00:12.00 and compare it with the source cut to see whether the black and silence were meant to be there."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.74,
+    "rejected_answers": [],
+    "total_s": 2.01,
+    "tokens_in": 853,
+    "tokens_out": 142,
+    "dollars": 0.0001563
+   },
+   "score": {
+    "caught": [
+     [
+      "black",
+      "person",
+      9.0,
+      12.0
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [
+      [
+       "black",
+       "person",
+       9.0,
+       12.0
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       9.0,
+       12.0
+      ],
+      [
+       "silence",
+       "fault",
+       9.00075,
+       11.999437
+      ]
+     ],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [
+      [
+       "black",
+       "person",
+       9.0,
+       12.0
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [
+      [
+       "freeze",
+       "fault",
+       9.0,
+       12.0
+      ],
+      [
+       "silence",
+       "fault",
+       9.00075,
+       11.999437
+      ]
+     ],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D33",
+   "kind": "person",
+   "story": "Peak inside the meter's own error",
+   "status": "checked",
+   "record": {
+    "file": "D33.mov",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "true_peak",
+      "verdict": "person",
+      "why": "the loudest peak is over the limit, but by less than the meter's own error",
+      "start": null,
+      "end": null,
+      "measured": {
+       "true_peak_dbtp": -0.8,
+       "limit_dbtp": -1.0,
+       "meter_error_db": 0.3
+      },
+      "id": "F1",
+      "explanation": "The loudest peak measured at -0.8 dBTP, which is above the -1.0 dBTP limit. The gap is smaller than the meter's own error of 0.3 dB, so the reading alone cannot settle whether the limit was really passed. A person needs to decide whether this counts as a problem.",
+      "next_step": "Listen to the loudest passage and compare it with the source mix, then check the meter's accuracy before deciding whether to send the file back."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.68,
+    "rejected_answers": [],
+    "total_s": 2.16,
+    "tokens_in": 867,
+    "tokens_out": 168,
+    "dollars": 0.0001707
+   },
+   "score": {
+    "caught": [
+     [
+      "true_peak",
+      "person",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D34",
+   "kind": "person",
+   "story": "Left channel gone for 4 seconds",
+   "status": "checked",
+   "record": {
+    "file": "D34.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "channel_silent",
+      "verdict": "person",
+      "why": "the left channel goes silent for a while and the other one plays on",
+      "start": 6.01,
+      "end": 9.99,
+      "measured": {
+       "length_s": 3.98
+      },
+      "id": "F1",
+      "explanation": "The left audio channel is silent from 00:06.01 to 00:09.99, a length of 3.98 seconds, while the right channel keeps playing. Because the verdict is that a person must decide, this is not a confirmed fault.",
+      "next_step": "Listen to the 00:06.01 to 00:09.99 section on both channels and compare it with the source to find out whether the silence was meant to be there."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.72,
+    "rejected_answers": [],
+    "total_s": 1.92,
+    "tokens_in": 858,
+    "tokens_out": 150,
+    "dollars": 0.0001608
+   },
+   "score": {
+    "caught": [
+     [
+      "channel_silent",
+      "person",
+      6.0,
+      10.0
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D35",
+   "kind": "person",
+   "story": "A still held for 12 seconds",
+   "status": "checked",
+   "record": {
+    "file": "D35.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "freeze",
+      "verdict": "person",
+      "why": "a still came in on a cut and was held a long time",
+      "start": 5.0,
+      "end": 17.0,
+      "measured": {
+       "length_s": 12.0,
+       "allowed_s": 10.0
+      },
+      "id": "F1",
+      "explanation": "The picture is still from 00:05.00 to 00:17.00, a hold of 12.0 seconds against an allowed 10.0 seconds. The still starts on a cut, so it was not a shot that simply stopped. A person needs to decide whether this hold is acceptable.",
+      "next_step": "Watch 00:05.00 to 00:17.00 and check whether the hold is intended, then compare with the source edit to see whether the still was meant to run this long."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.65,
+    "rejected_answers": [],
+    "total_s": 2.15,
+    "tokens_in": 868,
+    "tokens_out": 169,
+    "dollars": 0.0001713
+   },
+   "score": {
+    "caught": [
+     [
+      "freeze",
+      "person",
+      5.0,
+      17.0
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [
+      [
+       "freeze",
+       "person",
+       5.0,
+       17.0
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [
+      [
+       "freeze",
+       "person",
+       5.0,
+       17.0
+      ]
+     ],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D36",
+   "kind": "person",
+   "story": "Captions stop halfway, sound carries on",
+   "status": "checked",
+   "record": {
+    "file": "D36.mp4",
+    "status": "checked",
+    "findings": [
+     {
+      "type": "caption_gap",
+      "verdict": "person",
+      "why": "there is sound but no caption for a long time",
+      "start": 8.12,
+      "end": 20.0,
+      "measured": {
+       "length_s": 11.88,
+       "allowed_s": 8.0
+      },
+      "id": "F1",
+      "explanation": "From 00:08.12 to 00:20.00 there is sound but no caption, lasting 11.88 seconds against an allowed 8.0 seconds. A person needs to decide whether this gap is acceptable for this program.",
+      "next_step": "Play the section from 00:08.12 to 00:20.00 and check whether speech or important sound is going uncaptioned, then decide whether captions need to be added."
+     }
+    ],
+    "tries": 1,
+    "error": null,
+    "explained_by": "claude-haiku-5-5",
+    "explain_tries": 1,
+    "explain_error": null,
+    "video_s": 20.0,
+    "measure_s": 0.68,
+    "rejected_answers": [],
+    "total_s": 2.01,
+    "tokens_in": 868,
+    "tokens_out": 150,
+    "dollars": 0.0001618
+   },
+   "score": {
+    "caught": [
+     [
+      "caption_gap",
+      "person",
+      null,
+      null
+     ]
+    ],
+    "wrong_verdict": [],
+    "missed": [],
+    "false_alarms": [],
+    "extra_looks": []
+   },
+   "right": true,
+   "plain": {
+    "default": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    },
+    "same_lengths": {
+     "caught": [],
+     "wrong_verdict": [],
+     "missed": [],
+     "false_alarms": [],
+     "extra_looks": []
+    }
+   }
+  },
+  {
+   "id": "D37",
+   "kind": "broken",
+   "story": "File cut off before its index was written",
+   "status": "failed",
+   "record": {
+    "file": "D37.mp4",
+    "status": "failed",
+    "findings": [],
+    "tries": 1,
+    "error": "CannotRead: ffprobe cannot open the file",
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "measure_s": 0.03,
+    "rejected_answers": [],
+    "total_s": 0.03,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "right": true
+  },
+  {
+   "id": "D38",
+   "kind": "broken",
+   "story": "A text file named .mp4",
+   "status": "failed",
+   "record": {
+    "file": "D38.mp4",
+    "status": "failed",
+    "findings": [],
+    "tries": 1,
+    "error": "CannotRead: ffprobe cannot open the file",
+    "explained_by": "code",
+    "explain_tries": 0,
+    "explain_error": null,
+    "measure_s": 0.03,
+    "rejected_answers": [],
+    "total_s": 0.03,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "dollars": 0.0
+   },
+   "right": true
+  }
+ ]
+}
