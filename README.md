@@ -52,7 +52,7 @@ The "before" column was run afterwards, for comparison only. These counts cover 
   - P01, peak level: "the reading is close to the limit". It is 1.1 dB over, well past the meter's 0.3 dB error.
   - X07, loudness: "a difference of 4.2 LU over the tolerance of 1.2 LU". The 4.2 is the distance from the target, not from the tolerance.
   - X04, caption gap: it says there is sound without captions for 3,697 seconds. The video lasts 47. **The checker made this mistake, not the model:** the gap rule does not stop at the end of the video.
-- **It missed the useful point on X04.** All of its captions start more than an hour in, so the whole file's timing is probably off. The model gets one finding at a time to explain and treated each caption separately.
+- **It missed the useful point on X04.** All of its captions start more than an hour in, so the whole file's timing is probably off. The model is asked for one entry per finding, and it never connected them.
 - **Wrong findings still get clear explanations.** X06 is silent on purpose, and the operator is told to check whether the sound was dropped.
 - **Cost: $0.019847**, or $0.000827 a file, about six times the generated clips because real files have more findings. 52,518 tokens in at $0.10 a million is $0.005252, and 29,190 out at $0.50 a million is $0.014595. The three rejected files took $0.007975 of it, 40%. Time per file: 6.4 seconds typical, 35.9 slowest.
 - The reading was done by the AI coding tool that built the checker, not by a video operator.
