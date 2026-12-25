@@ -11,6 +11,8 @@ import re
 MODEL = "claude-haiku-5-5"
 DOLLARS_PER_MILLION = {"input": 0.10, "output": 0.50}  # platform.claude.com, read 12/22/2026
 MAX_TOKENS = 4000
+SAME_KIND = 3   # the model explains this many of one kind in a file. Code words the rest
+AT_ONCE = 10    # findings in one call, so a long list cannot run past MAX_TOKENS
 
 NAMES = {
     "black": "black picture", "freeze": "frozen picture", "silence": "silence",
@@ -104,6 +106,16 @@ def problems_with(answer, findings):
         if by_id[e["id"]]["verdict"] == "person" and re.search(r"\b(is|was) a fault\b", text.lower()):
             problems.append(f"{e['id']} calls it a fault, but a person decides that")
     return problems
+
+
+def batches(findings):
+    """Pick what the model explains, and split it into calls."""
+    picked, seen = [], {}
+    for f in findings:
+        seen[f["type"]] = seen.get(f["type"], 0) + 1
+        if f["verdict"] != "note" and seen[f["type"]] <= SAME_KIND:
+            picked.append(f)
+    return [picked[i:i + AT_ONCE] for i in range(0, len(picked), AT_ONCE)]
 
 
 def dollars(tokens_in, tokens_out):

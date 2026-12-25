@@ -162,6 +162,12 @@ class Explaining(unittest.TestCase):
         self.assertIsInstance(error, explain.TryAgain)
         self.assertEqual(len(model.messages), 3)
 
+    def test_only_the_first_three_of_a_kind_go_to_the_model_in_small_calls(self):
+        many = [{**FAULT, "id": f"F{i}", "type": kind} for i, kind in enumerate(["black", "freeze", "silence", "loudness"] * 5)]
+        calls = explain.batches(many + [{**FAULT, "id": "F99", "type": "true_peak", "verdict": "note"}])
+        self.assertEqual([len(c) for c in calls], [10, 2])
+        self.assertEqual([f["id"] for c in calls for f in c], [f"F{i}" for i in range(12)])
+
     def test_a_refusal_is_not_tried_again(self):
         error, model, _ = self.go(None, answer())
         self.assertIsInstance(error, explain.GiveUp)

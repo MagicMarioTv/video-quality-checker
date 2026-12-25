@@ -159,6 +159,8 @@ flowchart LR
 
 **What the check on the model does.** The answer must have exactly one entry for each finding. Every number in it, in digits or as a word up to twenty, must appear in that finding's measurements. The verdict is never taken from the model. **What it does not do:** it cannot tell whether the wording is sensible, or catch a wrong claim with no number in it.
 
+**Long lists.** One real file has 115 findings, 51 of them about caption layout. The model explains the first three of each kind, ten to a call, and code words the rest. Every finding is still in the report. This was added after the paid runs above, for the real footage.
+
 **Is it an agent?** Loosely. It is one model call for each file, with a check and retries. The model does not choose tools or decide what to do next, and that is deliberate.
 
 [docs/PLAN.md](docs/PLAN.md) has every check, how it is measured, where each limit comes from, and what QCTools, MediaConch and ffmpeg already do. [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) teaches the code from the start.

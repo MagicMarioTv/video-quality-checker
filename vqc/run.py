@@ -60,17 +60,21 @@ def check_file(path, ask=None, spending=None, sleep=time.sleep):
         record.update(status="failed", error=f"{type(error).__name__}: {error}", tries=getattr(error, "tries", 1))
     record["measure_s"] = round(time.perf_counter() - began, 2)
 
-    needs_words = [f for f in record["findings"] if f["verdict"] != "note"]
     words = {}
-    if needs_words and ask:
+    for batch in explain.batches(record["findings"]) if ask else []:
+        spending["last_problems"] = None
         try:
-            words, record["explain_tries"] = with_retries(
-                lambda: explain.explain(needs_words, ask, spending), explain.TryAgain, sleep=sleep)
+            new, tries = with_retries(lambda: explain.explain(batch, ask, spending), explain.TryAgain, sleep=sleep)
+            words.update(new)
             record["explained_by"] = explain.MODEL
         except Exception as error:  # the measurements are still good, so keep them and use the plain words
             record["explain_error"] = f"{type(error).__name__}: {error}"
-            record["explain_tries"] = getattr(error, "tries", 1)
+            tries = getattr(error, "tries", 1)
+        record["explain_tries"] = max(record["explain_tries"], tries)  # the most any one call needed
+        if record["explain_error"]:
+            break
     for f in record["findings"]:
+        f["words_by"] = "model" if f["id"] in words else "code"
         f.update(words.get(f["id"]) or explain.plain_words(f))
 
     record["rejected_answers"] = spending["rejected"]
@@ -103,7 +107,9 @@ def write_report(record, folder):
             lines += [f"**{f['id']}, {explain.NAMES[f['type']]}.** {f['explanation']}", ""]
             if verdict != "note":
                 lines += [f"Next step: {f['next_step']}", ""]
-    lines += [f"Explanations written by: {record['explained_by']}. Checked in {record['total_s']} seconds, cost ${record['dollars']:.6f}."]
+    by_code = sum(f["words_by"] == "code" for f in record["findings"])
+    rest = f" ({by_code} of {len(record['findings'])} by code)" if record["explained_by"] != "code" and by_code else ""
+    lines += [f"Explanations written by: {record['explained_by']}{rest}. Checked in {record['total_s']} seconds, cost ${record['dollars']:.6f}."]
     (folder / f"{record['file']}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
