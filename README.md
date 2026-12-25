@@ -186,7 +186,7 @@ flowchart LR
 
 **Is it an agent?** Loosely. It is one model call for each file, with a check and retries. The model does not choose tools or decide what to do next, and that is deliberate.
 
-[docs/PLAN.md](docs/PLAN.md) has every check, how it is measured, where each limit comes from, and what QCTools, MediaConch and ffmpeg already do. [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) teaches the code from the start.
+[docs/PLAN.md](docs/PLAN.md) has every check, how it is measured, where each limit comes from, and what QCTools, MediaConch and ffmpeg already do. Run records quote commit ids from before publishing: [docs/COMMIT_IDS.md](docs/COMMIT_IDS.md) matches them.
 
 ## Trade-offs
 
