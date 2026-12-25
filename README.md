@@ -4,13 +4,51 @@ Give it a video and its caption file. It finds black picture, frozen picture, ba
 
 Ordinary code does the measuring and makes every decision. A language model only puts the findings into words.
 
-> **Status, 12/24/2026.** Built and scored on generated clips only. It has never been run on real footage.
+> **Status, 12/24/2026.** Scored on generated clips, then on 24 real NASA videos. It has not been run on broadcast files or used by a video operator.
 
 ## What it does
 
-### Result on the sealed set
+### Result on real footage
 
-44 generated clips, kept out of the tuning ([the full record](eval/runs/)). Opened first on 12/23 for the detection score, after the fixes were in, and again on 12/24 for the explanations. Measuring, rules and limits did not change in between, and the findings came out identical:
+Run on 12/24/2026, after everything below about generated clips. 24 short NASA videos, 12 for practice and 12 sealed, plus copies of them with one known fault planted in each ([plan](docs/REAL_FOOTAGE_PLAN.md), [sources](docs/real_footage_sources.json), [records](real/runs/)). The first practice run went badly, the rules were fixed, and then the sealed videos were scored once:
+
+| Sealed real footage | Before the fixes | After the fixes |
+|---|---|---|
+| Planted faults caught | 11 of 11 | **11 of 11** |
+| False alarms on the 12 untouched videos | 33 | **4**, on 3 videos |
+| Extra items handed to a person that did not need one | 0 | 2 |
+| Items a person should decide, handed to a person | 0 of 1 | 0 of 1 |
+| Untouched videos that came out completely right | 3 of 12 | 7 of 12 |
+
+The "before" column was run afterwards, for comparison only. These counts cover black, frozen, silent, missing sound and dead channels. Time for one file: 2.6 seconds typical, 10.0 slowest, for videos of 38 to 168 seconds at 640 by 360. No model was used, so it cost nothing, and **the model's explanations have not been tried on real footage.**
+
+**What real footage showed.** Logos, titles and slow camera moves glide to a stop, and the checker called that a freeze: 16 of its 17 false alarms on the practice videos. None of the generated clips did this. Three rules changed:
+
+1. **A freeze has to stop dead.** If the movement was already dying away, or there was hardly any, it is a note, or a person's decision if it lasts over 10 seconds.
+2. **Sudden silence at the moment of a cut** goes to a person. Editors often use shots with no sound.
+3. **Sudden silence that lasts to the end of the file** goes to a person. It was a fault before.
+
+**What rule 1 costs.** I asked the rule about 3,426 moments in the 24 videos: if the picture froze here, would you call it a fault? It said no at 326 of them, about 10%, mostly in calm shots. A real freeze there would be in the report as a note, not raised as a fault.
+
+**Every miss on the sealed videos:**
+
+| Video | What happened | Why |
+|---|---|---|
+| X12, Webb's MIRI instrument | Two false alarms, frozen picture | A diagram slides and then stops dead, exactly like a freeze |
+| X11, Apollo 11 | False alarm, frozen picture | The mission badge fades in, then holds |
+| X10, swimming robots | False alarm, frozen picture | The closing logo dissolves in, then holds |
+| X06, Artemis time-lapse | Called a fault, should go to a person | The sound track is empty, but the captions say "no sound". The checker does not read what captions say |
+| X05 and X12 | One extra look each | The music rings out under the closing logo |
+
+**Real errors it found.** In 8 of the 24 videos, NASA's own caption file runs past the end of the video. Three are over by about a tenth of a second. The other five are over by 1.7 seconds or more, and one set of captions starts more than an hour into a 47 second video. A separate script confirmed all 8.
+
+**Loudness is counted apart.** 18 of the 21 videos with sound miss the -23 LUFS target. That target is for European television and these were made for the web, so it says nothing about their quality.
+
+Video credit: NASA. The videos are not in this repo, and NASA does not endorse it.
+
+### Result on the sealed set of generated clips
+
+These numbers are from before the real footage fixes. 44 generated clips, kept out of the tuning ([the full record](eval/runs/)). Opened first on 12/23 for the detection score, after the fixes were in, and again on 12/24 for the explanations. Measuring, rules and limits did not change in between, and the findings came out identical:
 
 | | Count |
 |---|---|
@@ -50,9 +88,11 @@ Claude Haiku 5.5, sealed set, 29 files with 35 findings to explain:
 | S37 | False alarm. A title card that dissolved in was called a freeze | Same as S29 | Yes, written in the key |
 | S38 | False alarm. A deliberate freeze frame | The pixels are the same as a real freeze. Only a person knows | Yes, written in the key |
 
+**After the real footage fixes** this set was scored again: still 23 of 26 faults, with 4 false alarms where there were 7. The three on S35 are gone. The other misses are the same.
+
 ### Compared with plain ffmpeg
 
-Same sealed clips, only the faults ffmpeg has a detector for (black, frozen, silent), every event it prints treated as an alarm:
+The generated sealed clips before the real footage fixes, only the faults ffmpeg has a detector for (black, frozen, silent), every event it prints treated as an alarm:
 
 | | Caught, of 13 | False alarms |
 |---|---|---|
@@ -71,9 +111,16 @@ Needs Python, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av
 ```
 python clips/make_clips.py                 # make the 82 test clips (about 250 MB, a few minutes)
 python clips/verify_clips.py dev           # check the clips hold what the key says
-python -m unittest                         # 29 free tests
+python -m unittest                         # 33 free tests
 python eval/score.py dev --workers 4       # score the practice set
 python -m vqc.run clips/media/dev --out work --leave   # check a folder of videos, free
+```
+
+The real videos have to be fetched from the links in `docs/real_footage_sources.json` into `real/media/practice` and `real/media/sealed`, named by their `clip` field. Then:
+
+```
+python -m real.plant practice              # make the copies with planted faults
+python -m real.score practice              # score them
 ```
 
 A caption file is a `.srt` with the same name as the video. **Files that cannot be read are moved to `work/failed/`.** `--leave`, as above, keeps them where they are.
@@ -107,6 +154,7 @@ flowchart LR
 | `vqc/explain.py` | Asks the model for words, then checks them | The model never sees the file name, caption text or video, so nothing in a file can give it instructions |
 | `vqc/run.py` | Retries, failed folder, reports, log, spending cap | |
 | `clips/recipes.py` | The clips and their answer key | Committed before the checker existed |
+| `real/` | The same for real footage: evidence, key, planted faults, score | `real/evidence.py` and `real/plant.py` share no code with the checker |
 | `eval/score.py` | Scores a set, and refuses to open the sealed one without a reason | `eval/sealed_openings.jsonl` lists every opening |
 
 **What the check on the model does.** The answer must have exactly one entry for each finding. Every number in it, in digits or as a word up to twenty, must appear in that finding's measurements. The verdict is never taken from the model. **What it does not do:** it cannot tell whether the wording is sensible, or catch a wrong claim with no number in it.
@@ -118,6 +166,7 @@ flowchart LR
 ## Trade-offs
 
 - **Shape over intent.** A fade falls in small steps and a lost picture falls in one, so the rules look at the steps. That removes false alarms, and it is also what made S04 a miss.
+- **Fewer false alarms over catching every freeze.** On real footage the first version raised almost three false alarms a video, and a desk would stop reading them. The price is that a freeze in a calm shot may only be a note.
 - **Three verdicts.** Black with no sound could be a planned gap or a lost signal. The file cannot say, so a person does.
 - **Notes are kept.** S04 was called a note, not dropped: it is still in the report, only not raised as an alarm.
 - **Reading the whole file every time.** Slower than sampling, but one black frame is a real fault and sampling would miss it.
@@ -129,6 +178,8 @@ Checking the same file again gives the same findings and overwrites its report. 
 
 ## What broke
 
+- **17 false alarms on the first 12 real videos.** 19 of 19 on generated practice clips had not hinted at it. My clips had cards that cut, dissolve or fade in, never a logo that slows to a stop.
+- **A unit test had to change.** It said three seconds of silence at the end of a file is a fault. Real videos end that way on purpose, so it now expects "a person decides".
 - **D08, a missed dropout.** The first version compared the sound just before a silence with the half second before that. The dropout began between two sentences, so it looked like a fade. Now it asks whether the sound was already close to silent. S04 is the same mistake in the picture rule, and I did not carry the fix across.
 - **D19, a wrong clip.** Its long caption line was also just over the reading speed limit, so the clip had two faults and the key had one. I shortened the line, and the clip verifier now checks captions too.
 - **The first practice score was 34 of 38 clips.** That run's record was deleted before it was committed, so this line is the only trace of it.
@@ -138,9 +189,12 @@ Checking the same file again gives the same findings and overwrites its report. 
 
 ## Limitations
 
-- **All clips are generated.** Drawn pictures, a computer voice, simple tones, 20 seconds each at 640 by 360. No score here says how it does on real programmes.
+- **The real footage is one publisher's web videos.** NASA, 26 seconds to 3 minutes, at 640 by 360. No drama, sport, news or broadcast masters.
+- **The faults in the real footage were planted.** The sealed videos had one item of their own for the key, so 11 of 11 is about clean planted faults, not messy natural ones. The planted freezes were only put where the picture was moving clearly.
+- **I judged the real videos by eye,** from a frame every two seconds and closer looks at the unclear spots. No video operator checked that key.
+- **The first 82 clips are generated.** Drawn pictures, a computer voice, simple tones, 20 seconds each at 640 by 360.
 - **Sealed is not blind.** The same author wrote both sets and the checker, and knew what was in the sealed clips. While checking that the sealed clips matched the key, before opening the set, I also saw the flicker that later broke S25. I left the checker alone.
-- **Small numbers.** 26 faults. One more miss moves the result by 4 points.
+- **Small numbers.** 26 faults in the generated sealed set, 11 in the real one.
 - **Not tested:** long files, HD or UHD, interlaced video, HDR, 5.1 sound, variable frame rate. A file still being copied in may be read too early and land in the failed folder.
 - **Captions:** no check against what is said, no sync check, and only `.srt` files beside the video.
 - **Sound:** no check for distortion that stays under the peak limit. A sound fade shorter than about a third of a second may be called a dropout.
@@ -151,5 +205,6 @@ Checking the same file again gives the same findings and overwrites its report. 
 
 1. Tell the model how long the file is, so it stops writing "the first 20 seconds" (S17).
 2. Fix S04 by comparing the drop with the frame just before it, as the sound rule now does. Then score on new sealed clips, because these are used.
-3. Treat a still that fades or dissolves in as a title card (S29, S37).
+3. Treat a still that fades or dissolves in as a title card (S29, S37, and X10 and X11 in the real footage).
 4. Bridge a one frame flicker inside a freeze (S25).
+5. Run the model's explanations on the real footage, and have a video operator read them.

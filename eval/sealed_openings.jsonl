@@ -1,2 +1,3 @@
 {"when": "2026-12-23T050424Z", "commit": "1e0b173", "why": "First opening, after the practice set fixes. Detection only: no model calls approved yet.", "explain": "code"}
 {"when": "2026-12-24T225257Z", "commit": "ec6e56f", "why": "Second opening: explanations only. Measuring, rules and limits unchanged since 1e0b173.", "explain": "claude"}
+{"when": "2026-12-25T024139Z", "commit": "9d7fcfe", "why": "regression check after the real footage fixes in 3d2d5ab; nothing is tuned on it", "explain": "code"}
