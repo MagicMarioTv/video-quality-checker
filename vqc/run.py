@@ -62,17 +62,19 @@ def check_file(path, ask=None, spending=None, sleep=time.sleep):
 
     words = {}
     for batch in explain.batches(record["findings"]) if ask else []:
-        spending["last_problems"] = None
+        spending["last_problems"], spending["kept"] = None, {}
+        stop = False
         try:
-            new, tries = with_retries(lambda: explain.explain(batch, ask, spending), explain.TryAgain, sleep=sleep)
-            words.update(new)
-            record["explained_by"] = explain.MODEL
+            _, tries = with_retries(lambda: explain.explain(batch, ask, spending), explain.TryAgain, sleep=sleep)
         except Exception as error:  # the measurements are still good, so keep them and use the plain words
             record["explain_error"] = f"{type(error).__name__}: {error}"
-            tries = getattr(error, "tries", 1)
+            tries, stop = getattr(error, "tries", 1), not isinstance(error, explain.TryAgain)
+        words.update(spending["kept"])  # the entries that passed, even when others did not
         record["explain_tries"] = max(record["explain_tries"], tries)  # the most any one call needed
-        if record["explain_error"]:
+        if stop:
             break
+    if words:
+        record["explained_by"] = explain.MODEL
     for f in record["findings"]:
         f["words_by"] = "model" if f["id"] in words else "code"
         f.update(words.get(f["id"]) or explain.plain_words(f))
@@ -127,15 +129,17 @@ def put_in_failed(path, record, folder, move):
 
 def main():
     p = argparse.ArgumentParser(description="Check video files for picture, sound and caption faults.")
-    p.add_argument("where", type=Path)
+    p.add_argument("where", type=Path, nargs="+")
     p.add_argument("--out", type=Path, default=Path("work"))
     p.add_argument("--explain", choices=["code", "claude"], default="code", help="claude costs money")
     p.add_argument("--cap", type=float, default=0.05, help="most dollars one run may spend")
     p.add_argument("--leave", action="store_true", help="do not move files that fail")
     args = p.parse_args()
-    paths = [args.where] if args.where.is_file() else sorted(f for f in args.where.iterdir() if f.suffix.lower() in VIDEO)
+    paths = []
+    for where in args.where:
+        paths += [where] if where.is_file() else sorted(f for f in where.iterdir() if f.suffix.lower() in VIDEO)
     if not paths:
-        sys.exit(f"no video files in {args.where}")
+        sys.exit("no video files there")
     spending = new_spending(args.cap)
     ask = explain.ask_claude if args.explain == "claude" else None
     run_id = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")

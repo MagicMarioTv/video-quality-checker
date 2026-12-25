@@ -86,6 +86,11 @@ def numbers_in(text):
     return found
 
 
+# "Split it into two lines" is advice, not a measurement, so its 2 is allowed. Any other 2 still has to be measured.
+SPLIT_ADVICE = re.compile(r"\b(?:split|splitting|break|breaking|broken|divide|divided|wrap|wrapped|spread)\b[^.:;]{0,40}?"
+                          r"\b(?:into|across|onto|over|on|to|between) (?:two|2)(?: or more)?(?: \w+)? (?:lines|captions|parts)\b", re.I)
+
+
 def problems_with(answer, findings):
     """Check the model's answer against the measurements. An empty list means it passes."""
     problems = []
@@ -98,7 +103,7 @@ def problems_with(answer, findings):
         if e["id"] not in by_id:
             continue
         text = e["explanation"] + " " + e["next_step"]
-        invented = numbers_in(text) - numbers_in(json.dumps(facts(by_id[e["id"]])))
+        invented = numbers_in(SPLIT_ADVICE.sub(" ", text)) - numbers_in(json.dumps(facts(by_id[e["id"]])))
         if invented:
             problems.append(f"{e['id']} uses numbers that were not measured: {sorted(invented)}")
         if not e["explanation"].strip() or not e["next_step"].strip():
@@ -146,7 +151,10 @@ def ask_claude(system, message):
 
 
 def explain(findings, ask, spending):
-    """One try. Adds what it cost to `spending`, then checks the answer."""
+    """One try. Adds what it cost to `spending`, then checks the answer.
+    Good entries go in spending["kept"], so another try asks only for the rest."""
+    kept = spending.setdefault("kept", {})
+    findings = [f for f in findings if f["id"] not in kept]
     message = "Findings:\n" + json.dumps([facts(f) for f in findings], indent=1)
     if spending.get("last_problems"):
         message += "\n\nYour last answer was rejected: " + "; ".join(spending["last_problems"])
@@ -162,14 +170,19 @@ def explain(findings, ask, spending):
     try:
         answer = json.loads(text)
     except json.JSONDecodeError:
-        spending.setdefault("rejected", []).append("the answer was not readable JSON")
+        spending.setdefault("rejected", []).append({"why": "the answer was not readable JSON", "text": text})
         raise TryAgain("the answer was not readable JSON")
     problems = problems_with(answer, findings)
+    by_id = {f["id"]: f for f in findings}
+    if sorted(e["id"] for e in answer["entries"]) == sorted(by_id):
+        for e in answer["entries"]:
+            if not problems_with({"entries": [e]}, [by_id[e["id"]]]):
+                kept[e["id"]] = {"explanation": e["explanation"], "next_step": e["next_step"]}
     if problems:
         spending["last_problems"] = problems
-        spending.setdefault("rejected", []).append("; ".join(problems))
+        spending.setdefault("rejected", []).append({"why": "; ".join(problems), "text": text})
         raise TryAgain("rejected: " + "; ".join(problems))
-    return {e["id"]: {"explanation": e["explanation"], "next_step": e["next_step"]} for e in answer["entries"]}
+    return kept
 
 
 UNITS = {"_characters_per_s": "characters a second", "_lufs": "LUFS", "_dbtp": "dBTP", "_lu": "LU", "_db": "dB", "_s": "seconds"}

@@ -238,7 +238,7 @@ def check_captions(cues, broken, video_end, sound, limits):
                                  first_caption=a["number"], second_caption=b["number"], overlap_s=round(min(a["end"], b["end"]) - b["start"], 2)))
     if sound is not None:
         edges = [0.0] + [c["end"] for c in good] + [video_end]
-        starts = [c["start"] for c in good] + [video_end]
+        starts = [min(c["start"], video_end) for c in good] + [video_end]  # a caption can start after the video is over
         shown_until = 0.0
         for previous_end, next_start in zip(edges, starts):
             shown_until = max(shown_until, previous_end)

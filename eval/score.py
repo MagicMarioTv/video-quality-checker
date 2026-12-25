@@ -118,8 +118,8 @@ def summary(results, spending):
     seconds = sorted(r["record"]["measure_s"] for r in checked)
     s["measure_s_per_file"] = {"median": seconds[len(seconds) // 2], "slowest": seconds[-1]}
     asked = [r["record"] for r in results if r["record"]["explain_tries"]]
-    s["explanations"] = {"files_asked": len(asked), "accepted": sum(r["explained_by"] != "code" for r in asked),
-                         "first_try": sum(r["explained_by"] != "code" and r["explain_tries"] == 1 for r in asked)}
+    s["explanations"] = {"files_asked": len(asked), "accepted": sum(not r["explain_error"] for r in asked),
+                         "first_try": sum(not r["explain_error"] and r["explain_tries"] == 1 for r in asked)}
     s["dollars"] = {"total": round(spending["dollars"], 6), "per_file": round(spending["dollars"] / len(results), 6) if asked else None,
                     "tokens_in": spending["tokens_in"], "tokens_out": spending["tokens_out"]}
     return s

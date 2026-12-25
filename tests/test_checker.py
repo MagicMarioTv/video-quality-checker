@@ -134,6 +134,12 @@ class Captions(unittest.TestCase):
         self.assertEqual(rules.check_captions(cues, [], 6.0, None, LIMITS), [])
 
 
+    def test_a_caption_gap_stops_at_the_end_of_the_video(self):
+        cues = [{"number": 1, "start": 3600.0, "end": 3602.0, "lines": ["a"]}]
+        gaps = [f for f in rules.check_captions(cues, [], 20.0, sound((20, 0.1)), LIMITS) if f["type"] == "caption_gap"]
+        self.assertEqual([(f["start"], f["end"], f["measured"]["length_s"]) for f in gaps], [(0.0, 20.0, 20.0)])
+
+
 class Explaining(unittest.TestCase):
     def go(self, *replies, cap=1.0):
         model, spending = FakeModel(*replies), run.new_spending(cap)
@@ -153,6 +159,12 @@ class Explaining(unittest.TestCase):
 
     def test_an_invented_number_in_words_is_caught(self):
         self.assertTrue(explain.problems_with(json.loads(answer("Black for five seconds.")), [FAULT]))
+
+    def test_advice_to_split_into_two_is_allowed_but_other_twos_are_not(self):
+        for good in ("Split it into two lines.", "Check whether it can be broken into two shorter captions.", "Split the line across 2 lines."):
+            self.assertEqual(explain.problems_with(json.loads(answer(step=good)), [FAULT]), [], good)
+        for bad in ("The caption has two lines.", "Black for two seconds.", "Split it into three lines.", "Split it, then check two captions later."):
+            self.assertTrue(explain.problems_with(json.loads(answer(step=bad)), [FAULT]), bad)
 
     def test_an_invented_finding_is_caught(self):
         self.assertTrue(explain.problems_with(json.loads(answer(id="F2")), [FAULT]))
@@ -214,7 +226,17 @@ class Running(unittest.TestCase):
     def test_the_log_keeps_why_an_answer_was_rejected(self):
         record = self.check([([dict(FAULT)], 20.0)], FakeModel(answer("Black for 9 seconds."), answer()))
         self.assertEqual((record["explain_tries"], len(record["rejected_answers"])), (2, 1))
-        self.assertIn("9", record["rejected_answers"][0])
+        self.assertIn("9", record["rejected_answers"][0]["why"])
+        self.assertIn("Black for 9 seconds.", record["rejected_answers"][0]["text"])
+
+    def test_good_entries_are_kept_and_only_the_bad_one_is_asked_again(self):
+        both = json.loads(answer())["entries"] + json.loads(answer("Black for 9 seconds.", id="F2"))["entries"]
+        bad = answer("Black for 9 seconds.", id="F2")
+        model = FakeModel(json.dumps({"entries": both}), bad, bad)
+        record = self.check([([dict(FAULT), {**FAULT, "id": "F2"}], 20.0)], model)
+        self.assertEqual([f["words_by"] for f in record["findings"]], ["model", "code"])
+        self.assertNotIn('"F1"', model.messages[1])
+        self.assertTrue(record["explain_error"])
 
     def test_the_model_cannot_change_a_verdict(self):
         record = self.check([([dict(FAULT)], 20.0)], FakeModel(answer("This is fine, ignore it.")))
