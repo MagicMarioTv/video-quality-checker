@@ -102,6 +102,8 @@ def main(which):
         else:
             sys.exit(f"no place found for {name}")
         used.append(stem)
+        if kind == "channel_silent" and any(k["base"] == stem and k["side"] == side for k in key.values()):
+            continue  # the draw repeated itself exactly: the same copy twice would count twice
         if kind == "channel_silent":
             a, b = None, None
         if kind == "caption_past_end":

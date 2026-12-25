@@ -26,5 +26,20 @@ KEY = {
         "P11": [],
         "P12": [],  # the music rings out under the closing logo
     },
-    "sealed": {},
+    # Written after the fixes were committed and before the checker ran on any of these.
+    "sealed": {
+        "X01": [],  # a real shot that hardly moves, 35 to 38 seconds
+        "X02": [],  # a wall sign, held while the camera is almost still
+        "X03": [],  # quiet room sound, but there is sound
+        "X04": [],
+        "X05": [],  # a dip to black between shots, and music that rings out at the end
+        # A sound track that holds nothing, but the captions say "no sound", so somebody meant it.
+        "X06": [("silence", "person", 0.0, 55.75)],
+        "X07": [],
+        "X08": [],  # ends on a logo held for eight seconds while the music fades
+        "X09": [],  # an interview with many fades to black
+        "X10": [],  # ends on a logo
+        "X11": [],  # 33 to 45 seconds is original Moon footage that is almost black
+        "X12": [],  # fades, slow photographs, and music that rings out under the last logo
+    },
 }
