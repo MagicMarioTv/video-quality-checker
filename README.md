@@ -57,6 +57,8 @@ The "before" column was run afterwards, for comparison only. These counts cover 
 - **Cost: $0.019847**, or $0.000827 a file, about six times the generated clips because real files have more findings. 52,518 tokens in at $0.10 a million is $0.005252, and 29,190 out at $0.50 a million is $0.014595. The three rejected files took $0.007975 of it, 40%. Time per file: 6.4 seconds typical, 35.9 slowest.
 - The reading was done by the AI coding tool that built the checker, not by a video operator.
 
+**Fixed after that run:** advice to split something into two lines, captions or parts is now allowed, while any other unmeasured 2 is still rejected. Good explanations are kept and only the rejected ones are asked for again. Rejected answers are saved. The caption gap stops at the end of the video. Every detection score above came out the same afterwards. The fixes to the model's part have been tested only with a stand-in model so far.
+
 Video credit: NASA. The videos are not in this repo, and NASA does not endorse it.
 
 ### Result on the sealed set of generated clips
@@ -124,7 +126,7 @@ Needs Python, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av
 ```
 python clips/make_clips.py                 # make the 82 test clips (about 250 MB, a few minutes)
 python clips/verify_clips.py dev           # check the clips hold what the key says
-python -m unittest                         # 33 free tests
+python -m unittest                         # 37 free tests
 python eval/score.py dev --workers 4       # score the practice set
 python -m vqc.run clips/media/dev --out work --leave   # check a folder of videos, free
 ```
@@ -170,7 +172,7 @@ flowchart LR
 | `real/` | The same for real footage: evidence, key, planted faults, score | `real/evidence.py` and `real/plant.py` share no code with the checker |
 | `eval/score.py` | Scores a set, and refuses to open the sealed one without a reason | `eval/sealed_openings.jsonl` lists every opening |
 
-**What the check on the model does.** The answer must have exactly one entry for each finding. Every number in it, in digits or as a word up to twenty, must appear in that finding's measurements. The verdict is never taken from the model. **What it does not do:** it cannot tell whether the wording is sensible, or catch a wrong claim with no number in it.
+**What the check on the model does.** The answer must have exactly one entry for each finding. Every number in it, in digits or as a word up to twenty, must appear in that finding's measurements. The one exception is advice to split something into two. The verdict is never taken from the model. **What it does not do:** it cannot tell whether the wording is sensible, or catch a wrong claim with no number in it.
 
 **Long lists.** One real file has 115 findings, 51 of them about caption layout. The model explains the first three of each kind, ten to a call, and code words the rest. Every finding is still in the report. This was added after the paid runs above, for the real footage.
 
@@ -222,6 +224,4 @@ Checking the same file again gives the same findings and overwrites its report. 
 2. Fix S04 by comparing the drop with the frame just before it, as the sound rule now does. Then score on new sealed clips, because these are used.
 3. Treat a still that fades or dissolves in as a title card (S29, S37, and X10 and X11 in the real footage).
 4. Bridge a one frame flicker inside a freeze (S25).
-5. Let the model say "two lines", keep the good answers when one is rejected, and save the text of rejected ones (P09, X09, X12).
-6. Stop the caption gap at the end of the video (X04).
-7. Have a video operator read the explanations.
+5. Have a video operator read the explanations.

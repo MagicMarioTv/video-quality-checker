@@ -1,1 +1,2 @@
 {"when": "2026-12-25T024041Z", "commit": "63bc244", "why": "final score on real footage, after the fixes in 3d2d5ab"}
+{"when": "2026-12-25T031456Z", "commit": "4882e81", "why": "regression check after the caption gap fix; nothing is tuned on it"}
