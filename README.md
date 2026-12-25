@@ -20,7 +20,7 @@ Run on 12/24/2026, after everything below about generated clips. 24 short NASA v
 | Items a person should decide, handed to a person | 0 of 1 | 0 of 1 |
 | Untouched videos that came out completely right | 3 of 12 | 7 of 12 |
 
-The "before" column was run afterwards, for comparison only. These counts cover black, frozen, silent, missing sound and dead channels. Time for one file: 2.6 seconds typical, 10.0 slowest, for videos of 38 to 168 seconds at 640 by 360. No model was used, so it cost nothing, and **the model's explanations have not been tried on real footage.**
+The "before" column was run afterwards, for comparison only. These counts cover black, frozen, silent, missing sound and dead channels. Time for one file: 2.6 seconds typical, 10.0 slowest, for videos of 38 to 168 seconds at 640 by 360. No model was used for this score, so it cost nothing.
 
 **What real footage showed.** Logos, titles and slow camera moves glide to a stop, and the checker called that a freeze: 16 of its 17 false alarms on the practice videos. None of the generated clips did this. Three rules changed:
 
@@ -43,6 +43,19 @@ The "before" column was run afterwards, for comparison only. These counts cover 
 **Real errors it found.** In 8 of the 24 videos, NASA's own caption file runs past the end of the video. Three are over by about a tenth of a second. The other five are over by 1.7 seconds or more, and one set of captions starts more than an hour into a 47 second video. A separate script confirmed all 8.
 
 **Loudness is counted apart.** 18 of the 21 videos with sound miss the -23 LUFS target. That target is for European television and these were made for the web, so it says nothing about their quality.
+
+**The model's explanations on real footage** ([every one, with its measurements](real/runs/2026-12-25T030612Z_explanations_claude.json)). Claude Haiku 5.5, one paid run over the same 24 videos:
+
+- **21 of 24 files passed the code's check**, 20 on the first try. That is 123 explanations. On generated clips it was 29 of 29 files.
+- **P09, X09 and X12 failed three times each** and got code's plain words. All seven rejected answers were for the number 2. The rejected text was not kept, but the cause is almost certainly the advice "split it into two lines", with 2 not being a measured number. Accepted answers that say "two lines" are all about caption number 2. So the check most likely threw away good answers, and one such phrase loses the whole file's explanations.
+- **I read all 123.** Three are wrong or misleading:
+  - P01, peak level: "the reading is close to the limit". It is 1.1 dB over, well past the meter's 0.3 dB error.
+  - X07, loudness: "a difference of 4.2 LU over the tolerance of 1.2 LU". The 4.2 is the distance from the target, not from the tolerance.
+  - X04, caption gap: it says there is sound without captions for 3,697 seconds. The video lasts 47. **The checker made this mistake, not the model:** the gap rule does not stop at the end of the video.
+- **It missed the useful point on X04.** All of its captions start more than an hour in, so the whole file's timing is probably off. The model gets one finding at a time to explain and treated each caption separately.
+- **Wrong findings still get clear explanations.** X06 is silent on purpose, and the operator is told to check whether the sound was dropped.
+- **Cost: $0.019847**, or $0.000827 a file, about six times the generated clips because real files have more findings. 52,518 tokens in at $0.10 a million is $0.005252, and 29,190 out at $0.50 a million is $0.014595. The three rejected files took $0.007975 of it, 40%. Time per file: 6.4 seconds typical, 35.9 slowest.
+- The reading was done by the AI coding tool that built the checker, not by a video operator.
 
 Video credit: NASA. The videos are not in this repo, and NASA does not endorse it.
 
@@ -209,4 +222,6 @@ Checking the same file again gives the same findings and overwrites its report. 
 2. Fix S04 by comparing the drop with the frame just before it, as the sound rule now does. Then score on new sealed clips, because these are used.
 3. Treat a still that fades or dissolves in as a title card (S29, S37, and X10 and X11 in the real footage).
 4. Bridge a one frame flicker inside a freeze (S25).
-5. Run the model's explanations on the real footage, and have a video operator read them.
+5. Let the model say "two lines", keep the good answers when one is rejected, and save the text of rejected ones (P09, X09, X12).
+6. Stop the caption gap at the end of the video (X04).
+7. Have a video operator read the explanations.
