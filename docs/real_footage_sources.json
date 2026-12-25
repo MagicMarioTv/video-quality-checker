@@ -9,7 +9,9 @@
   "url": "https://images-assets.nasa.gov/video/jsc2021m000807_JSC-xPLSS_Electrical_Fabrication_and_Test_Lab/jsc2021m000807_JSC-xPLSS_Electrical_Fabrication_and_Test_Lab~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/jsc2021m000807_JSC-xPLSS_Electrical_Fabrication_and_Test_Lab/jsc2021m000807_JSC-xPLSS_Electrical_Fabrication_and_Test_Lab.srt",
   "bytes": 5317588,
-  "dur": "26.50 s"
+  "dur": "26.50 s",
+  "clip": "P01",
+  "sha256": "aa4229f5b0b41a307532bf2306303c5ea87b4c1a43cc65d9a5569af5085de1f6"
  },
  {
   "set": "sealed",
@@ -21,7 +23,9 @@
   "url": "https://images-assets.nasa.gov/video/jsc2021m000803_JSC-Water_Lab/jsc2021m000803_JSC-Water_Lab~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/jsc2021m000803_JSC-Water_Lab/jsc2021m000803_JSC-Water_Lab.srt",
   "bytes": 12523318,
-  "dur": "0:01:02"
+  "dur": "0:01:02",
+  "clip": "X01",
+  "sha256": "9c875ba5d3131a4396cdba11a0d9104264acfc0f4e64ed77960c225bad14958f"
  },
  {
   "set": "practice",
@@ -33,7 +37,9 @@
   "url": "https://images-assets.nasa.gov/video/jsc2021m000796_JSC-Pyrotechnics_Lab/jsc2021m000796_JSC-Pyrotechnics_Lab~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/jsc2021m000796_JSC-Pyrotechnics_Lab/jsc2021m000796_JSC-Pyrotechnics_Lab.srt",
   "bytes": 16118971,
-  "dur": "0:01:21"
+  "dur": "0:01:21",
+  "clip": "P02",
+  "sha256": "95d7834c78ea2c47663bde279ce1d5d20403ac1bb47dcb9d242bee4f7d78499a"
  },
  {
   "set": "sealed",
@@ -45,7 +51,9 @@
   "url": "https://images-assets.nasa.gov/video/jsc2021m000795_JSC-Precision_Cleaning_lab/jsc2021m000795_JSC-Precision_Cleaning_lab~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/jsc2021m000795_JSC-Precision_Cleaning_lab/jsc2021m000795_JSC-Precision_Cleaning_lab.srt",
   "bytes": 7605300,
-  "dur": "0:00:38"
+  "dur": "0:00:38",
+  "clip": "X02",
+  "sha256": "794cd7307786e9a50921bb2cb8d6c2079c8e30761efc538c9248bf063bcd4428"
  },
  {
   "set": "practice",
@@ -57,7 +65,9 @@
   "url": "https://images-assets.nasa.gov/video/GSFC_20151111_OLYMPEX_m12053_Mule_Team_BROLL/GSFC_20151111_OLYMPEX_m12053_Mule_Team_BROLL~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/GSFC_20151111_OLYMPEX_m12053_Mule_Team_BROLL/GSFC_20151111_OLYMPEX_m12053_Mule_Team_BROLL.srt",
   "bytes": 7225828,
-  "dur": "0:00:37"
+  "dur": "0:00:37",
+  "clip": "P03",
+  "sha256": "70ff69029111780d250d46f6e7f2d7a6dc948ccc99fb3542545fdbd7c4615546"
  },
  {
   "set": "sealed",
@@ -69,7 +79,9 @@
   "url": "https://images-assets.nasa.gov/video/GSFC_20130405_SEXTANT_m10857_B_Roll/GSFC_20130405_SEXTANT_m10857_B_Roll~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/GSFC_20130405_SEXTANT_m10857_B_Roll/GSFC_20130405_SEXTANT_m10857_B_Roll.srt",
   "bytes": 25294825,
-  "dur": "0:02:13"
+  "dur": "0:02:13",
+  "clip": "X03",
+  "sha256": "7bcf2e7d7df073947fcd9234c67122e89d80c6a7f20740e2f31a198e1528dd3a"
  },
  {
   "set": "practice",
@@ -81,7 +93,9 @@
   "url": "https://images-assets.nasa.gov/video/MAF_20191204_SLSAssembly-B-roll-UHD/MAF_20191204_SLSAssembly-B-roll-UHD~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/MAF_20191204_SLSAssembly-B-roll-UHD/MAF_20191204_SLSAssembly-B-roll-UHD.srt",
   "bytes": 12222138,
-  "dur": "0:01:08"
+  "dur": "0:01:08",
+  "clip": "P04",
+  "sha256": "60638cd60c7fd1b4fdb54b11ae577f6db740568f07fe8a18adbbf45edc4b7e37"
  },
  {
   "set": "sealed",
@@ -93,7 +107,9 @@
   "url": "https://images-assets.nasa.gov/video/AFRC_2025_14531_X59_Taxi_Broll/AFRC_2025_14531_X59_Taxi_Broll~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/AFRC_2025_14531_X59_Taxi_Broll/AFRC_2025_14531_X59_Taxi_Broll.srt",
   "bytes": 8982656,
-  "dur": "0:00:47"
+  "dur": "0:00:47",
+  "clip": "X04",
+  "sha256": "522eb6138da1705db26df00e16b036a0424ab3de0a7a522ab73b3fb20aa314f3"
  },
  {
   "set": "practice",
@@ -105,7 +121,9 @@
   "url": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0002-NASA’S Perseverance Rover’s First 360 View of Mars/JPL-20210222-M2020f-0002-NASA’S Perseverance Rover’s First 360 View of Mars~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/JPL-20210222-M2020f-0002-NASA’S Perseverance Rover’s First 360 View of Mars/JPL-20210222-M2020f-0002-NASA’S Perseverance Rover’s First 360 View of Mars.srt",
   "bytes": 5400046,
-  "dur": "0:00:30"
+  "dur": "0:00:30",
+  "clip": "P05",
+  "sha256": "d7987c7af5331831c43dfaa67b8625dab08121ceeb56e565f3e8e2891e9290e2"
  },
  {
   "set": "sealed",
@@ -117,7 +135,9 @@
   "url": "https://images-assets.nasa.gov/video/ISIM_Completes_Last_Cryo_Test-VSS-2-2016-h264/ISIM_Completes_Last_Cryo_Test-VSS-2-2016-h264~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/ISIM_Completes_Last_Cryo_Test-VSS-2-2016-h264/ISIM_Completes_Last_Cryo_Test-VSS-2-2016-h264.srt",
   "bytes": 17392258,
-  "dur": "0:01:34"
+  "dur": "0:01:34",
+  "clip": "X05",
+  "sha256": "625d02d5b5f56a29caf7dc73810af69201e1a6428e426485815f0da7d1ab7f0f"
  },
  {
   "set": "practice",
@@ -129,7 +149,9 @@
   "url": "https://images-assets.nasa.gov/video/BalloonAscension_TL_VOTY/BalloonAscension_TL_VOTY~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/BalloonAscension_TL_VOTY/BalloonAscension_TL_VOTY.srt",
   "bytes": 14517714,
-  "dur": "0:01:10"
+  "dur": "0:01:10",
+  "clip": "P06",
+  "sha256": "3fa5f535193766c4cbac0efb22e87bab57be88088976d396fcff2f0e4f37a19a"
  },
  {
   "set": "sealed",
@@ -141,7 +163,9 @@
   "url": "https://images-assets.nasa.gov/video/Artemis I Stacking Timelapse Compiled/Artemis I Stacking Timelapse Compiled~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/Artemis I Stacking Timelapse Compiled/Artemis I Stacking Timelapse Compiled.srt",
   "bytes": 10694468,
-  "dur": "0:00:56"
+  "dur": "0:00:56",
+  "clip": "X06",
+  "sha256": "a86f0714bc99875667468a21c96f42bf45459fdd79e5348df4b3920f1b9eaefd"
  },
  {
   "set": "practice",
@@ -153,7 +177,9 @@
   "url": "https://images-assets.nasa.gov/video/Is There Weather on the Moon/Is There Weather on the Moon~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/Is There Weather on the Moon/Is There Weather on the Moon.srt",
   "bytes": 17475553,
-  "dur": "0:01:29"
+  "dur": "0:01:29",
+  "clip": "P07",
+  "sha256": "5ae6fb87b7856f859f1db9a86f177b2c7cff36a5977f9deb2b7076ab4a8ca5b9"
  },
  {
   "set": "sealed",
@@ -165,7 +191,9 @@
   "url": "https://images-assets.nasa.gov/video/Where Are the Moon Rocks_ - Horizontal Video/Where Are the Moon Rocks_ - Horizontal Video~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/Where Are the Moon Rocks_ - Horizontal Video/Where Are the Moon Rocks_ - Horizontal Video.srt",
   "bytes": 12418359,
-  "dur": "0:01:10"
+  "dur": "0:01:10",
+  "clip": "X07",
+  "sha256": "94106531b4d08c2f78dbeefd46dabb2b189d657654f0528c370c9e05269ef376"
  },
  {
   "set": "practice",
@@ -177,7 +205,9 @@
   "url": "https://images-assets.nasa.gov/video/313_ISS_iROSA/313_ISS_iROSA~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/313_ISS_iROSA/313_ISS_iROSA.srt",
   "bytes": 16147538,
-  "dur": "0:01:28"
+  "dur": "0:01:28",
+  "clip": "P08",
+  "sha256": "5fd3fe6cbc2052c365a06936db6d1757b09bd975eda573ec970d8e7d55950280"
  },
  {
   "set": "sealed",
@@ -189,7 +219,9 @@
   "url": "https://images-assets.nasa.gov/video/318_ECLSSWaterRec/318_ECLSSWaterRec~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/318_ECLSSWaterRec/318_ECLSSWaterRec.srt",
   "bytes": 17544127,
-  "dur": "0:01:35"
+  "dur": "0:01:35",
+  "clip": "X08",
+  "sha256": "f46b571d97e8ac10d5e7fdc951f99f99656af793abbf5e0b22fbf7630f1c5cb8"
  },
  {
   "set": "practice",
@@ -201,7 +233,9 @@
   "url": "https://images-assets.nasa.gov/video/GSFC_20090727_Hubble_m10474_Ben_Reed/GSFC_20090727_Hubble_m10474_Ben_Reed~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/GSFC_20090727_Hubble_m10474_Ben_Reed/GSFC_20090727_Hubble_m10474_Ben_Reed.srt",
   "bytes": 33097362,
-  "dur": "0:02:55"
+  "dur": "0:02:55",
+  "clip": "P09",
+  "sha256": "b623d35a091621b2e4f3da7ab3c7ccf881b25cd787bf2b68c533d6e9b1f74e27"
  },
  {
   "set": "sealed",
@@ -213,7 +247,9 @@
   "url": "https://images-assets.nasa.gov/video/GSFC_20090727_Hubble_m10474_Jackie_Townsend/GSFC_20090727_Hubble_m10474_Jackie_Townsend~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/GSFC_20090727_Hubble_m10474_Jackie_Townsend/GSFC_20090727_Hubble_m10474_Jackie_Townsend.srt",
   "bytes": 30784592,
-  "dur": "0:02:47"
+  "dur": "0:02:47",
+  "clip": "X09",
+  "sha256": "d3f657f8098d6a8100d1fa74ea02a02c436c149b7250765ac3363d45402a2f90"
  },
  {
   "set": "practice",
@@ -225,7 +261,9 @@
   "url": "https://images-assets.nasa.gov/video/JPL-20240809-NEOWISf-0001-Farewell to NEOWISE NASAs Asteroid Hunting Telescope/JPL-20240809-NEOWISf-0001-Farewell to NEOWISE NASAs Asteroid Hunting Telescope~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/JPL-20240809-NEOWISf-0001-Farewell to NEOWISE NASAs Asteroid Hunting Telescope/JPL-20240809-NEOWISf-0001-Farewell to NEOWISE NASAs Asteroid Hunting Telescope.srt",
   "bytes": 23422292,
-  "dur": "0:02:07"
+  "dur": "0:02:07",
+  "clip": "P10",
+  "sha256": "ef442c282a19bc1c0d85a266e9b402300432449e2ba6c168224108fea391fd8e"
  },
  {
   "set": "sealed",
@@ -237,7 +275,9 @@
   "url": "https://images-assets.nasa.gov/video/JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration/JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration/JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration.srt",
   "bytes": 11388395,
-  "dur": "0:00:59"
+  "dur": "0:00:59",
+  "clip": "X10",
+  "sha256": "6d5af25bc6b84d422ba374d80177806540d4d0cd8144013d002a99d8f756aaaa"
  },
  {
   "set": "practice",
@@ -249,7 +289,9 @@
   "url": "https://images-assets.nasa.gov/video/President Kennedy Challenges NASA to Go to the Moon/President Kennedy Challenges NASA to Go to the Moon~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/President Kennedy Challenges NASA to Go to the Moon/President Kennedy Challenges NASA to Go to the Moon.srt",
   "bytes": 24363237,
-  "dur": "0:02:05"
+  "dur": "0:02:05",
+  "clip": "P11",
+  "sha256": "da565f4be8db8491650b0569911187249e21a20e8a92a5c0d66b3de9ec024a87"
  },
  {
   "set": "sealed",
@@ -261,7 +303,9 @@
   "url": "https://images-assets.nasa.gov/video/Apollo_11_Introduction_720p/Apollo_11_Introduction_720p~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/Apollo_11_Introduction_720p/Apollo_11_Introduction_720p.srt",
   "bytes": 26818375,
-  "dur": "0:02:17"
+  "dur": "0:02:17",
+  "clip": "X11",
+  "sha256": "2001488c910b0e526b9e638e2f4d308bb071cbfc3886fc9ece601cafe402ecd6"
  },
  {
   "set": "practice",
@@ -273,7 +317,9 @@
   "url": "https://images-assets.nasa.gov/video/STTARS_Feature/STTARS_Feature~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/STTARS_Feature/STTARS_Feature.srt",
   "bytes": 13203541,
-  "dur": "0:01:07"
+  "dur": "0:01:07",
+  "clip": "P12",
+  "sha256": "07045820190bf9bd756bec620e1cbdf9a7580d75be9ad589262795f83dca4732"
  },
  {
   "set": "sealed",
@@ -285,6 +331,8 @@
   "url": "https://images-assets.nasa.gov/video/MIRI_Feature_Edit/MIRI_Feature_Edit~small.mp4",
   "srt": "https://images-assets.nasa.gov/video/MIRI_Feature_Edit/MIRI_Feature_Edit.srt",
   "bytes": 25709227,
-  "dur": "0:02:12"
+  "dur": "0:02:12",
+  "clip": "X12",
+  "sha256": "a15af1ce230b8399e44725c3cbe999ef5fac3d34434c63e82cd15babaf30add5"
  }
 ]

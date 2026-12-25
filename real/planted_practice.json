@@ -1,0 +1,122 @@
+{
+ "PF01": {
+  "base": "P11",
+  "expect": [
+   "black",
+   "fault",
+   108.933,
+   109.8
+  ],
+  "side": null
+ },
+ "PF02": {
+  "base": "P07",
+  "expect": [
+   "black",
+   "fault",
+   6.9,
+   7.7
+  ],
+  "side": null
+ },
+ "PF03": {
+  "base": "P11",
+  "expect": [
+   "black",
+   "fault",
+   110.0,
+   110.767
+  ],
+  "side": null
+ },
+ "PF04": {
+  "base": "P07",
+  "expect": [
+   "freeze",
+   "fault",
+   40.833,
+   42.267
+  ],
+  "side": null
+ },
+ "PF05": {
+  "base": "P12",
+  "expect": [
+   "freeze",
+   "fault",
+   27.9,
+   28.733
+  ],
+  "side": null
+ },
+ "PF06": {
+  "base": "P08",
+  "expect": [
+   "freeze",
+   "fault",
+   21.0,
+   21.867
+  ],
+  "side": null
+ },
+ "PF07": {
+  "base": "P12",
+  "expect": [
+   "silence",
+   "fault",
+   3.4,
+   5.433
+  ],
+  "side": null
+ },
+ "PF08": {
+  "base": "P01",
+  "expect": [
+   "silence",
+   "fault",
+   6.167,
+   7.5
+  ],
+  "side": null
+ },
+ "PF09": {
+  "base": "P09",
+  "expect": [
+   "silence",
+   "fault",
+   115.433,
+   117.733
+  ],
+  "side": null
+ },
+ "PF10": {
+  "base": "P10",
+  "expect": [
+   "channel_silent",
+   "fault",
+   null,
+   null
+  ],
+  "side": "right"
+ },
+ "PF11": {
+  "base": "P08",
+  "expect": [
+   "channel_silent",
+   "fault",
+   null,
+   null
+  ],
+  "side": "left"
+ },
+ "PF12": {
+  "base": "P04",
+  "expect": [
+   "caption_past_end",
+   "fault",
+   null,
+   null
+  ],
+  "side": null
+ }
+}
