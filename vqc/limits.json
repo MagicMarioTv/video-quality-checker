@@ -17,6 +17,7 @@
   "one_step_share": 0.5,
   "sound_edge_db": 15.0,
   "cut_times_normal_motion": 3.0,
+  "sound_on_cut_s": 0.15,
   "caption_min_s": 0.833,
   "caption_max_s": 7.0,
   "caption_max_chars_per_line": 42,

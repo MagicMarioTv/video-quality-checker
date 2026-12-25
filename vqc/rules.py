@@ -37,6 +37,29 @@ def went_dark_in_one_step(average, first, frames_back, share):
     return biggest >= share * whole_drop
 
 
+def stopped_in_one_step(change, first, limits):
+    """Did a moving picture stop dead, or glide to a stop?
+    change[first] is the last move before the hold. In a freeze it is about as big as
+    the moves before it. A logo or a slow camera move gets slower and slower first.
+    If the picture was hardly moving at all, there was nothing to freeze."""
+    before = [c for c in change[max(1, first - 6): first] if c > 0]  # 0 is a repeated frame, not a move
+    if not before:
+        return False
+    usual = float(np.median(before))
+    still = limits["freeze_tolerance"] * 255
+    return usual > still and change[first] >= limits["one_step_share"] * usual
+
+
+def on_a_cut(pic, time, limits):
+    """Did the picture change to another shot at this moment?"""
+    times, change = np.array(pic["times"]), np.array(pic["change"])
+    here = change[np.abs(times - time) <= limits["sound_on_cut_s"]]
+    before = change[(times > time - 1.5) & (times < time - 0.25)]
+    if not len(here) or not len(before):
+        return False
+    return here.max() >= limits["cut_times_normal_motion"] * max(float(np.median(before)), 1.0)
+
+
 def check_black(pic, sound, limits):
     found = []
     dark = [b <= limits["black_brightest_pixel"] for b in pic["brightest"]]
@@ -80,7 +103,11 @@ def check_freeze(pic, black, limits):
         back = round(1.0 / pic["frame"])
         normal = float(np.median(pic["change"][max(1, first - back): first] or [0]))
         came_in_on_a_cut = pic["change"][first] >= limits["cut_times_normal_motion"] * max(normal, 1.0)
-        if not came_in_on_a_cut:
+        if not came_in_on_a_cut and not stopped_in_one_step(pic["change"], first, limits):
+            long = length > limits["still_allowed_s"]
+            found.append(finding("freeze", "person" if long else "note", "the picture came to rest gradually, or was hardly moving before",
+                                 start, end, length_s=length, **({"allowed_s": limits["still_allowed_s"]} if long else {})))
+        elif not came_in_on_a_cut:
             found.append(finding("freeze", "fault", "a moving picture stopped, with no cut into the held frame", start, end, length_s=length))
         elif length > limits["still_allowed_s"]:
             found.append(finding("freeze", "person", "a still came in on a cut and was held a long time", start, end,
@@ -95,7 +122,7 @@ def picture_is_black(pic, time, limits):
     return pic["brightest"][i] <= limits["black_brightest_pixel"]
 
 
-def check_silence(sound, black, limits):
+def check_silence(pic, sound, black, limits):
     level = sound["level"].max(axis=1)  # the louder channel in each step
     silent = to_db(level) <= limits["silence_dbfs"]
     found = []
@@ -120,7 +147,11 @@ def check_silence(sound, black, limits):
         # The last 3 steps are skipped, because encoding smears a sharp edge a little.
         just_before = to_db(level[max(0, first - 8): max(1, first - 3)].mean())
         stopped_at_once = just_before >= limits["silence_dbfs"] + limits["sound_edge_db"]
-        if stopped_at_once:
+        if stopped_at_once and last >= len(silent) - 5:
+            found.append(finding("silence", "person", "the sound stopped and never came back before the end of the file", start, end, length_s=length))
+        elif stopped_at_once and on_a_cut(pic, start, limits):
+            found.append(finding("silence", "person", "the sound stopped at the moment the picture cut to another shot", start, end, length_s=length))
+        elif stopped_at_once:
             found.append(finding("silence", "fault", "the sound stopped in one step", start, end, length_s=length))
         elif length > limits["soft_silence_allowed_s"]:
             found.append(finding("silence", "person", "the sound faded out and stayed out a long time", start, end, length_s=length))
@@ -225,7 +256,7 @@ def decide(pic, sound, captions, limits):
     if sound is None:
         found.append(finding("no_audio", "fault", "the file has no sound track"))
     else:
-        silence = check_silence(sound, black, limits)
+        silence = check_silence(pic, sound, black, limits)
         found += silence + check_channels(sound, limits)
         if not any(s["why"] == "the sound track is there but empty" for s in silence):
             found += check_loudness(sound, limits)

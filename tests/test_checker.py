@@ -44,6 +44,9 @@ class FakeModel:
         return reply, 1000, 200
 
 
+MOVING = picture([100] * 250)
+
+
 class Rules(unittest.TestCase):
     def test_stretches(self):
         self.assertEqual(rules.stretches([False, True, True, False, True]), [(1, 3), (4, 5)])
@@ -67,19 +70,46 @@ class Rules(unittest.TestCase):
             got = rules.check_freeze(picture([100] * 150, change=change, freezes=[(2.0, 4.0)]), [], LIMITS)
             self.assertEqual([f["verdict"] for f in got], [verdict])
 
+    def freeze_after(self, moves, length=2.0):
+        """A picture that makes these moves and then holds still. What does the checker call it?"""
+        change = [3.0] * 25 + moves + [0.0] * round(length * 25) + [3.0] * 25
+        a = (24 + len(moves)) / 25
+        got = rules.check_freeze(picture([100] * len(change), change=change, freezes=[(a, a + length)]), [], LIMITS)
+        return [f["verdict"] for f in got]
+
+    def test_a_logo_that_glides_to_a_stop_is_not_a_fault(self):
+        """Real footage, practice: every logo and title card did this."""
+        glide = [2.8, 2.5, 2.1, 1.7, 1.1, 0.8, 0.3]
+        self.assertEqual(self.freeze_after(glide), ["note"])
+        self.assertEqual(self.freeze_after(glide, length=12.0), ["person"])
+
+    def test_a_picture_that_was_already_still_has_nothing_to_freeze(self):
+        self.assertEqual(self.freeze_after([0.1] * 10), ["note"])
+
+    def test_a_freeze_in_video_with_repeated_frames_is_still_a_fault(self):
+        self.assertEqual(self.freeze_after([3.0, 3.0, 0.0, 3.0, 3.0, 3.0, 0.0, 3.0]), ["fault"])
+
+    def test_sound_that_stops_on_a_cut_is_for_a_person(self):
+        parts = sound((3, 0.1), (1.5, 0), (3, 0.1))
+        for cut_at, want in ((75, "person"), (50, "fault")):
+            change = [2.0] * 250
+            change[cut_at] = 50.0
+            got = rules.check_silence(picture([100] * 250, change=change), parts, [], LIMITS)
+            self.assertEqual([f["verdict"] for f in got], [want])
+
     def test_sound_stopping_and_sound_fading(self):
         fade = [(0.01, 0.1 * (1 - i / 100) ** 2) for i in range(100)]
         for parts, verdict in (([(3, 0.1), (1.5, 0), (3, 0.1)], "fault"), ([(3, 0.1)] + fade + [(1.5, 0), (3, 0.1)], "note")):
-            self.assertEqual([f["verdict"] for f in rules.check_silence(sound(*parts), [], LIMITS)], [verdict])
+            self.assertEqual([f["verdict"] for f in rules.check_silence(MOVING, sound(*parts), [], LIMITS)], [verdict])
 
     def test_a_dropout_in_a_quiet_gap_is_still_a_fault(self):
         """Practice clip D08: speech, then only quiet music, then nothing."""
-        got = rules.check_silence(sound((3, 0.05), (0.2, 0.008), (1.5, 0), (3, 0.05)), [], LIMITS)
+        got = rules.check_silence(MOVING, sound((3, 0.05), (0.2, 0.008), (1.5, 0), (3, 0.05)), [], LIMITS)
         self.assertEqual([f["verdict"] for f in got], ["fault"])
 
     def test_two_seconds_of_silence_are_allowed_at_either_end(self):
-        for tail, want in ((1.9, []), (3.0, ["fault"])):
-            got = rules.check_silence(sound((1.5, 0), (5, 0.1), (tail, 0)), [], LIMITS)
+        for tail, want in ((1.9, []), (3.0, ["person"])):
+            got = rules.check_silence(MOVING, sound((1.5, 0), (5, 0.1), (tail, 0)), [], LIMITS)
             self.assertEqual([f["verdict"] for f in got], want)
 
     def test_peak_edges(self):
