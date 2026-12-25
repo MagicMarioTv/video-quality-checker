@@ -57,7 +57,15 @@ The "before" column was run afterwards, for comparison only. These counts cover 
 - **Cost: $0.019847**, or $0.000827 a file, about six times the generated clips because real files have more findings. 52,518 tokens in at $0.10 a million is $0.005252, and 29,190 out at $0.50 a million is $0.014595. The three rejected files took $0.007975 of it, 40%. Time per file: 6.4 seconds typical, 35.9 slowest.
 - The reading was done by the AI coding tool that built the checker, not by a video operator.
 
-**Fixed after that run:** advice to split something into two lines, captions or parts is now allowed, while any other unmeasured 2 is still rejected. Good explanations are kept and only the rejected ones are asked for again. Rejected answers are saved. The caption gap stops at the end of the video. Every detection score above came out the same afterwards. The fixes to the model's part have been tested only with a stand-in model so far.
+**Fixed after that run:** advice to split something into two lines, captions or parts is now allowed, while any other unmeasured 2 is still rejected. Good explanations are kept and only the rejected ones are asked for again. Rejected answers are saved. The caption gap stops at the end of the video. Every detection score above came out the same afterwards.
+
+**The three failed files, run again after the fixes** ([record](real/runs/2026-12-25T031705Z_explanations_rerun_claude.json)):
+
+- **3 of 3 passed, all 31 explanations.** X09 and X12 passed on the first try. In four places the model again gave the "two lines" or "two captions" advice that the old check would have rejected, which confirms the cause.
+- **One rejection, in P09.** The model wrote "It begins as caption 33 ends" about caption 34. That is true, but it comes from another finding, so the check refused it. The other nine explanations in that answer were kept.
+- **I read all 31. One is misleading:** P09's peak is 1.1 dB over the limit, and it says to check the 0.3 dB meter error "before deciding anything". P01 above and S16 in the generated clips have the same problem, so this is a pattern.
+- **Cost: $0.002838** (8,632 tokens in, 3,949 out), against $0.007975 when the same three files failed.
+- These files were chosen because they had failed, so this shows the fixes work on them. It is not a new score. The first run's 21 of 24 stays the result.
 
 Video credit: NASA. The videos are not in this repo, and NASA does not endorse it.
 
@@ -224,4 +232,5 @@ Checking the same file again gives the same findings and overwrites its report. 
 2. Fix S04 by comparing the drop with the frame just before it, as the sound rule now does. Then score on new sealed clips, because these are used.
 3. Treat a still that fades or dissolves in as a title card (S29, S37, and X10 and X11 in the real footage).
 4. Bridge a one frame flicker inside a freeze (S25).
-5. Have a video operator read the explanations.
+5. Stop giving the model the meter's error when the peak is clearly over the limit (S16, P01, P09).
+6. Have a video operator read the explanations.
