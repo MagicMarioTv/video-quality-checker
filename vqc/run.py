@@ -38,7 +38,7 @@ def measure_and_decide(path):
         raise measure.CannotRead("the file is empty")
     info = measure.probe(path)
     pic = measure.measure_picture(path, LIMITS)
-    sound = measure.measure_sound(path, info["channels"]) if info["has_audio"] else None
+    sound = measure.measure_sound(path, info["channels"], pic["end"]) if info["has_audio"] else None
     beside = path.with_suffix(".srt")
     return rules.decide(pic, sound, captions.read_srt(beside) if beside.exists() else None, LIMITS), pic["end"]
 

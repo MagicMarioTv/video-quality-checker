@@ -73,9 +73,14 @@ def measure_picture(path, limits, timeout=600):
             "freezes": freezes, "frame": frame, "end": end}
 
 
-def measure_sound(path, channels, timeout=600):
-    """The level of each channel in each 10 ms step, and the whole file's loudness and peak."""
-    code, out, err = run(["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:a:0", "-ar", str(RATE), "-f", "f32le", "-"], timeout)
+def measure_sound(path, channels, picture_end, timeout=600):
+    """The level of each channel in each 10 ms step, and the whole file's loudness and peak.
+
+    The steps run from the start of the file to the end of the picture. Where the sound track starts late or stops
+    early, nobody hears anything, so those steps count as silence.
+    """
+    code, out, err = run(["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:a:0", "-af", "aresample=async=1:first_pts=0",
+                          "-ar", str(RATE), "-f", "f32le", "-"], timeout)
     if code != 0 or err:
         raise CannotRead("ffmpeg found damage while reading the sound")
     samples = np.frombuffer(out, np.float32).reshape(-1, channels)
@@ -83,6 +88,8 @@ def measure_sound(path, channels, timeout=600):
     steps = len(samples) // size
     blocks = samples[: steps * size].reshape(steps, size, channels)
     level = np.sqrt((blocks.astype(float) ** 2).mean(axis=1))  # one row per step, one column per channel
+    missing = max(0, int(picture_end / STEP) - steps)
+    level = np.vstack([level, np.zeros((missing, channels))])
 
     code, out, err = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a:0",
                           "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-"], timeout)

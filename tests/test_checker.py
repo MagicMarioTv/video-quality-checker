@@ -118,6 +118,17 @@ class Rules(unittest.TestCase):
             self.assertEqual([f["verdict"] for f in rules.check_loudness(s, LIMITS)], want, peak)
 
 
+class Sound(unittest.TestCase):
+    def test_a_sound_track_that_stops_early_counts_as_silence_until_the_picture_ends(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "one_second.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=duration=1", str(path)], check=True)
+            level = measure.measure_sound(path, 1, picture_end=4.0)["level"]
+        self.assertEqual(len(level), 400)
+        self.assertGreater(level[:100].min(), 0.01)
+        self.assertEqual(level[101:].max(), 0)
+
+
 class Captions(unittest.TestCase):
     def read(self, text):
         with tempfile.TemporaryDirectory() as d:
