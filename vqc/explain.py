@@ -62,8 +62,10 @@ def clock(t):
 
 def facts(f):
     """What the model is told about one finding."""
+    # "characters" beside a caption number reads like the whole caption, but it is the longest line in it.
+    measured = {"characters_in_longest_line" if k == "characters" else k: v for k, v in f["measured"].items()}
     out = {"id": f["id"], "problem": NAMES[f["type"]], "verdict": VERDICTS[f["verdict"]], "what_was_seen": f["why"],
-           "measured": f["measured"]}
+           "measured": measured}
     if f["start"] is not None:
         out["starts_at"], out["ends_at"] = clock(f["start"]), clock(f["end"])
     return out
