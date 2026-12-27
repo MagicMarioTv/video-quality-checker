@@ -67,6 +67,8 @@ The "before" column was run afterwards, for comparison only. These counts cover 
 - **Cost: $0.002838** (8,632 tokens in, 3,949 out), against $0.007975 when the same three files failed.
 - These files were chosen because they had failed, so this shows the fixes work on them. It is not a new score. The first run's 21 of 24 stays the result.
 
+**Changed on 12/27, after every score on this page:** the model is now told `characters_in_longest_line` where it used to be told `characters`. In a separate test it had said a whole caption was 43 characters long, when that was one line. On that one caption, asked 20 times each way, 17 answers passed before and 20 after. That is a good sign on one case, not a new score: the explanations above were not run again. Detection is separate code and did not change.
+
 Video credit: NASA. The videos are not in this repo, and NASA does not endorse it.
 
 ### Result on the sealed set of generated clips
