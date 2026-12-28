@@ -64,11 +64,31 @@ class Rules(unittest.TestCase):
         got = rules.check_black(picture([100] * 50 + fade + [16] * 25 + [100] * 25), sound((5, 0.1)), LIMITS)
         self.assertEqual([f["verdict"] for f in got], ["note"])
 
+    def test_a_picture_lost_while_the_scene_was_getting_darker_is_a_fault(self):
+        """Like the sealed clip S04: less than half of the light went in the last step."""
+        dimming = [100 - 2.0 * i for i in range(25)]
+        got = rules.check_black(picture([100] * 50 + dimming + [16] * 25 + [100] * 25), sound((5, 0.1)), LIMITS)
+        self.assertEqual([f["verdict"] for f in got], ["fault"])
+
+    def test_a_quick_fade_of_a_fifth_of_a_second_is_still_a_note(self):
+        got = rules.check_black(picture([100] * 50 + [83, 66, 49, 32] + [16] * 25 + [100] * 25), sound((5, 0.1)), LIMITS)
+        self.assertEqual([f["verdict"] for f in got], ["note"])
+
+    def test_a_slide_show_with_a_black_slide(self):
+        slides = {**picture([100, 100, 100, 16, 100, 100]), "times": [i * 2.5 for i in range(6)], "frame": 2.5, "end": 15.0}
+        got = rules.check_black(slides, sound((15, 0.1)), LIMITS)
+        self.assertEqual([(f["verdict"], f["start"], f["end"]) for f in got], [("fault", 7.5, 10.0)])
+
     def test_freeze_and_title_card(self):
         for jump, verdict in ((2.0, "fault"), (60.0, "note")):
             change = [2.0] * 50 + [jump] + [0.0] * 49 + [2.0] * 50
             got = rules.check_freeze(picture([100] * 150, change=change, freezes=[(2.0, 4.0)]), [], LIMITS)
             self.assertEqual([f["verdict"] for f in got], [verdict])
+
+    def test_a_slide_that_follows_a_slide_is_a_title_card(self):
+        slides = {**picture([100] * 8, change=[30.0] * 8), "times": [i * 4.0 for i in range(8)], "frame": 4.0, "end": 32.0,
+                  "freezes": [[8.0, 12.0], [12.0, 16.0]]}
+        self.assertEqual([f["verdict"] for f in rules.check_freeze(slides, [], LIMITS)], ["note", "note"])
 
     def freeze_after(self, moves, length=2.0):
         """A picture that makes these moves and then holds still. What does the checker call it?"""
@@ -118,6 +138,34 @@ class Rules(unittest.TestCase):
             self.assertEqual([f["verdict"] for f in rules.check_loudness(s, LIMITS)], want, peak)
 
 
+class Flickers(unittest.TestCase):
+    """Sealed clip S25: one flicker inside a freeze, and the report said that it ended there."""
+
+    def freezes_in(self, change, found, looks):
+        pic = {**picture([100] * len(change), change=change), "freezes": [list(f) for f in found]}
+        return measure.join_flickers(pic, LIMITS, lambda numbers: [np.full((90, 160), looks(n)) for n in numbers])
+
+    def test_a_freeze_goes_on_after_a_flicker(self):
+        change = [3.0] * 50 + [0.0] * 25 + [0.7] + [0.0] * 9 + [3.0] * 40   # still from 2.0, a flicker at 3.0, moving at 3.4
+        self.assertEqual(self.freezes_in(change, [(2.0, 3.0)], lambda n: 100), [[2.0, 3.4]])
+
+    def test_two_halves_become_one(self):
+        change = [3.0] * 50 + [0.0] * 25 + [3.0, 3.0] + [0.0] * 25 + [3.0] * 40
+        self.assertEqual(self.freezes_in(change, [(2.0, 3.0), (3.04, 4.08)], lambda n: 100), [[2.0, 4.08]])
+
+    def test_every_frame_shown_twice_is_no_freeze_that_goes_on(self):
+        """30 pictures a second in a file with 60. An early version asked ffmpeg for nearly every frame here."""
+        asked = []
+        change = [0.0] * 50 + [3.0, 0.0] * 500
+        self.assertEqual(self.freezes_in(change, [(0.0, 2.0)], lambda n: asked.append(n) or 100), [[0.0, 2.0]])
+        self.assertEqual(asked, [])
+
+    def test_another_picture_after_the_jump_is_not_the_same_freeze(self):
+        change = [3.0] * 50 + [0.0] * 25 + [40.0] + [0.0] * 25 + [3.0] * 40
+        found = [[2.0, 3.0], [3.0, 4.04]]
+        self.assertEqual(self.freezes_in(change, found, lambda n: 100 if n < 75 else 160), found)
+
+
 class Sound(unittest.TestCase):
     def test_a_sound_track_that_stops_early_counts_as_silence_until_the_picture_ends(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -144,6 +192,10 @@ class Captions(unittest.TestCase):
         cues = [{"number": 1, "start": 1.0, "end": 3.0, "lines": ["a"]}, {"number": 2, "start": 3.0, "end": 5.0, "lines": ["b"]}]
         self.assertEqual(rules.check_captions(cues, [], 6.0, None, LIMITS), [])
 
+    def test_every_caption_under_a_long_one_is_told(self):
+        cues = [{"number": n, "start": a, "end": b, "lines": ["a"]} for n, (a, b) in enumerate([(0, 6.5), (1, 2.5), (4, 5.5), (7, 9)], 1)]
+        found = rules.check_captions(cues, [], 10.0, None, LIMITS)
+        self.assertEqual([(f["measured"]["second_caption"], f["start"], f["end"]) for f in found], [(2, 1, 2.5), (3, 4, 5.5)])
 
     def test_a_caption_gap_stops_at_the_end_of_the_video(self):
         cues = [{"number": 1, "start": 3600.0, "end": 3602.0, "lines": ["a"]}]
@@ -259,6 +311,15 @@ class Running(unittest.TestCase):
         run.put_in_failed(self.path, self.check([measure.CannotRead("bad")]), failed, move=True)
         self.assertEqual(sorted(p.name for p in failed.iterdir()), ["a.mp4", "a.mp4.reason.json", "a.srt"])
         self.assertFalse(self.path.exists())
+
+    def test_a_second_failed_file_of_the_same_name_stays_whole_where_it_is(self):
+        self.path.with_suffix(".srt").write_text("the new captions")
+        failed = Path(self.dir.name) / "failed"
+        failed.mkdir()
+        (failed / "a.mp4").write_text("the older one")
+        run.put_in_failed(self.path, self.check([measure.CannotRead("bad")]), failed, move=True)
+        self.assertTrue(self.path.exists() and self.path.with_suffix(".srt").exists())
+        self.assertEqual((failed / "a.mp4").read_text(), "the older one")
 
 
 if __name__ == "__main__":

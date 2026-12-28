@@ -122,8 +122,9 @@ def put_in_failed(path, record, folder, move):
     reason["came_from"] = str(path)
     (folder / f"{path.name}.reason.json").write_text(json.dumps(reason, indent=1), encoding="utf-8")
     if move and record["status"] == "failed":
-        for each in (path, path.with_suffix(".srt")):
-            if each.exists() and not (folder / each.name).exists():
+        both = [each for each in (path, path.with_suffix(".srt")) if each.exists()]
+        if not any((folder / each.name).exists() for each in both):  # never write over an older one, and never split the two
+            for each in both:
                 shutil.move(each, folder / each.name)
 
 

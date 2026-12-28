@@ -4,7 +4,7 @@ Give it a video and its caption file. It finds black picture, frozen picture, ba
 
 Ordinary code does the measuring and makes every decision. A language model only puts the findings into words.
 
-> **Status, 12/24/2026.** Scored on generated clips, then on 24 real NASA videos. It has not been run on broadcast files or used by a video operator.
+> **Status, 12/28/2026.** Scored on generated clips, then on 24 real NASA videos, both by 12/24. The code that finds the faults has changed since, so every detection score on this page belongs to older code. The scores on the real videos are from commit `d101a5c`. The five fixes of 12/28 have been tried on made-up clips only. It has not been run on broadcast files or used by a video operator.
 
 ## What it does
 
@@ -67,7 +67,7 @@ The "before" column was run afterwards, for comparison only. These counts cover 
 - **Cost: $0.002838** (8,632 tokens in, 3,949 out), against $0.007975 when the same three files failed.
 - These files were chosen because they had failed, so this shows the fixes work on them. It is not a new score. The first run's 21 of 24 stays the result.
 
-**Changed on 12/27, after every score on this page:** the model is now told `characters_in_longest_line` where it used to be told `characters`. In a separate test it had said a whole caption was 43 characters long, when that was one line. On that one caption, asked 20 times each way, 17 answers passed before and 20 after. That is a good sign on one case, not a new score: the explanations above were not run again. Detection is separate code and did not change.
+**Changed on 12/27, after every score on this page:** the model is now told `characters_in_longest_line` where it used to be told `characters`. In a separate test it had said a whole caption was 43 characters long, when that was one line. On that one caption, asked 20 times each way, 17 answers passed before and 20 after. That is a good sign on one case, not a new score: the explanations above were not run again. Detection is separate code and did not change that day.
 
 Video credit: NASA. The videos are not in this repo, and NASA does not endorse it.
 
@@ -105,15 +105,33 @@ Claude Haiku 5.5, sealed set, 29 files with 35 findings to explain:
 
 | Clip | What happened | Why | Expected? |
 |---|---|---|---|
-| S04 | **Missed fault.** Picture lost for 0.6 seconds, called a deliberate fade | The scene was already dimming by itself in the second before. The drop to black was 49.9% of the whole fall, and the rule wants 50% | No. A real flaw in the rule |
+| S04 | **Missed fault.** Picture lost for 0.6 seconds, called a deliberate fade | The scene was already dimming by itself in the second before. The drop to black was 49.9% of the whole fall, and the rule wants 50% | No. A real flaw in the rule, changed on 12/28 |
 | S07 | **Missed fault.** Picture lost, but the station logo stayed on | It looks like a title card: a still that came in on a cut | Yes, written in the key |
-| S25 | **Missed fault and one false alarm.** The freeze was found at the right moment but reported as ending 0.5 seconds early | The video stores a full picture every 10 seconds, and that one flickers slightly, which ended the freeze | No |
+| S25 | **Missed fault and one false alarm.** The freeze was found at the right moment but reported as ending 0.5 seconds early | The video stores a full picture every 10 seconds, and that one flickers slightly, which ended the freeze | No. Fixed on 12/28 |
 | S29 | False alarm. A title card that faded up from black was called a freeze | The rule only knows cards that arrive on a cut | No |
 | S35 | Three false alarms and one extra look. A very slow zoom was called frozen | After compression most of its frames really are identical | No |
 | S37 | False alarm. A title card that dissolved in was called a freeze | Same as S29 | Yes, written in the key |
 | S38 | False alarm. A deliberate freeze frame | The pixels are the same as a real freeze. Only a person knows | Yes, written in the key |
 
 **After the real footage fixes** this set was scored again: still 23 of 26 faults, with 4 false alarms where there were 7. The three on S35 are gone. The other misses are the same.
+
+### Changed on 12/28, after every detection score on this page
+
+The AI coding tool that built the checker fixed five faults, which a separate set of hard test cases had found:
+
+1. **A freeze with a flicker in it** is one freeze now, and no longer ends at the flicker. That was the miss on S25.
+2. **A picture that is lost while the scene is getting darker** is a fault now, and no longer called a fade. S04 was a miss of this kind.
+3. **A long caption that overlaps two later ones** gives two findings. Only neighbors were compared before.
+4. **A slide show with a black slide** no longer stops the check.
+5. **A video and its captions** go to the failed folder together, or not at all.
+
+Before that, on 12/25, a sound track that ends early or starts late began to count as silence.
+
+**What these fixes were tried on: made-up clips only.** The real videos were not run again, so the 11 of 11 and the 4 false alarms say nothing about the new code. Neither does the 23 of 26.
+
+- 52 of the 82 generated clips were made again, 38 practice and 14 sealed ones, with ffmpeg 6.1 on Linux. The code before and after these fixes gave the same findings on 51 of them. On S25 the freeze now ends where it should. The practice set gave the same result before and after: 19 of 19 faults, 2 false alarms.
+- **S04 itself was not run again.** That ffmpeg cannot draw its picture. A new clip with the same trouble was missed before and is caught now.
+- Known to be still wrong: an MPEG-2 file can hide a freeze, a still picture with a small running clock counts as frozen, and a fade right after a cut can be called a lost picture.
 
 ### Compared with plain ffmpeg
 
@@ -131,12 +149,12 @@ On the practice set, which the rules were fitted to, it scores 19 of 19 with 2 f
 
 ## Quick start
 
-Needs Python, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av` are only for making and verifying the clips, `anthropic` only for the paid explanations. Run so far only on Windows 11 with Python 3.14.4 and ffmpeg 9.0.1 (the Gyan full build). Making the clips needs an ffmpeg built with `flite`, the computer voice; that build has it.
+Needs Python, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av` are only for making and verifying the clips, `anthropic` only for the paid explanations. Every score on this page was made on Windows 11 with Python 3.14.4 and ffmpeg 9.0.1 (the Gyan full build). Making the clips needs an ffmpeg built with `flite`, the computer voice; that build has it.
 
 ```
 python clips/make_clips.py                 # make the 82 test clips (about 250 MB, a few minutes)
 python clips/verify_clips.py dev           # check the clips hold what the key says
-python -m unittest                         # 38 free tests
+python -m unittest                         # 48 free tests
 python eval/score.py dev --workers 4       # score the practice set
 python -m vqc.run clips/media/dev --out work --leave   # check a folder of videos, free
 ```
@@ -207,7 +225,7 @@ Checking the same file again gives the same findings and overwrites its report. 
 
 - **17 false alarms on the first 12 real videos.** 19 of 19 on generated practice clips had not hinted at it. My clips had cards that cut, dissolve or fade in, never a logo that slows to a stop.
 - **A unit test had to change.** It said three seconds of silence at the end of a file is a fault. Real videos end that way on purpose, so it now expects "a person decides".
-- **D08, a missed dropout.** The first version compared the sound just before a silence with the half second before that. The dropout began between two sentences, so it looked like a fade. Now it asks whether the sound was already close to silent. S04 is the same mistake in the picture rule, and I did not carry the fix across.
+- **D08, a missed dropout.** The first version compared the sound just before a silence with the half second before that. The dropout began between two sentences, so it looked like a fade. Now it asks whether the sound was already close to silent. S04 is the same mistake in the picture rule. That fix was not carried across until 12/28.
 - **D19, a wrong clip.** Its long caption line was also just over the reading speed limit, so the clip had two faults and the key had one. I shortened the line, and the clip verifier now checks captions too.
 - **The first practice score was 34 of 38 clips.** That run's record was deleted before it was committed, so this line is the only trace of it.
 - **The model said a freeze "was not planned".** In the first paid practice run, 25 of 25 answers passed the number check, and one still claimed something nobody measured (D07). Others hinted at it. The instructions now say what a fault verdict does not prove, and the second practice run had none of it. Code still cannot catch this kind of mistake.
@@ -231,8 +249,7 @@ Checking the same file again gives the same findings and overwrites its report. 
 ## Next
 
 1. Tell the model how long the file is, so it stops writing "the first 20 seconds" (S17).
-2. Fix S04 by comparing the drop with the frame just before it, as the sound rule now does. Then score on new sealed clips, because these are used.
+2. Score the fixes of 12/28 on new sealed clips and on the real videos. The sealed clips here are used.
 3. Treat a still that fades or dissolves in as a title card (S29, S37, and X10 and X11 in the real footage).
-4. Bridge a one frame flicker inside a freeze (S25).
-5. Stop giving the model the meter's error when the peak is clearly over the limit (S16, P01, P09).
-6. Have a video operator read the explanations.
+4. Stop giving the model the meter's error when the peak is clearly over the limit (S16, P01, P09).
+5. Have a video operator read the explanations.

@@ -27,14 +27,24 @@ def finding(type, verdict, why, start=None, end=None, **measured):
             "end": None if end is None else round(end, 2), "measured": measured}
 
 
-def went_dark_in_one_step(average, first, frames_back, share):
+def frames_in_a_second(pic):
+    """At least one: in a slide show a picture can stay for longer than a second."""
+    return max(1, round(1.0 / pic["frame"]))
+
+
+def went_dark_in_one_step(average, first, frames_back, limits):
     """Did the light go out at once, or bit by bit?
     Look at the second before the black. Find the biggest drop between two
-    neighbouring frames, and compare it with the whole drop."""
+    neighbouring frames, and compare it with the whole drop.
+    A scene can also get darker by itself just before the picture is lost. Then the last
+    drop is less than half of the whole, but still much bigger than each drop before it.
+    In a fade all the drops are about the same size."""
     before = average[max(0, first - frames_back): first + 1]
     whole_drop = max(before) - before[-1]
-    biggest = max(a - b for a, b in zip(before, before[1:]))
-    return biggest >= share * whole_drop
+    *others, last = [a - b for a, b in zip(before, before[1:])]
+    if max(others + [last]) >= limits["one_step_share"] * whole_drop:
+        return True
+    return last >= limits["one_step_least_share"] * whole_drop and last >= limits["one_step_times_others"] * max(others, default=0)
 
 
 def stopped_in_one_step(change, first, limits):
@@ -73,8 +83,8 @@ def check_black(pic, sound, limits):
                 found.append(finding("black", "person", "a long stretch of black at the start or end of the file", start, end,
                                      length_s=length, allowed_s=limits["black_ends_allowed_s"]))
             continue
-        back = round(1.0 / pic["frame"])
-        if not went_dark_in_one_step(pic["average"], first, back, limits["one_step_share"]):
+        back = frames_in_a_second(pic)
+        if not went_dark_in_one_step(pic["average"], first, back, limits):
             found.append(finding("black", "note", "the picture faded down gradually, which looks deliberate", start, end, length_s=length))
         elif sound is not None and sound_is_on(sound, start, end, limits):
             found.append(finding("black", "fault", "the picture went black in one step while the sound carried on", start, end, length_s=length))
@@ -92,15 +102,15 @@ def sound_is_on(sound, start, end, limits):
 def check_freeze(pic, black, limits):
     found = []
     for start, end in pic["freezes"]:
-        middle = (start + end) / 2
-        if any(b["start"] <= middle <= b["end"] for b in black) or picture_is_black(pic, middle, limits):
+        dark = sum(max(0, min(end, b["end"]) - max(start, b["start"])) for b in black)
+        if dark >= (end - start) / 2 or picture_is_black(pic, start, limits):
             continue  # black frames are all alike, so black also counts as frozen: do not report it twice
         length = round(end - start, 2)
         first = int(np.argmin(np.abs(np.array(pic["times"]) - start)))
         if first == 0:
             found.append(finding("freeze", "person", "the picture is still from the first frame", start, end, length_s=length))
             continue
-        back = round(1.0 / pic["frame"])
+        back = round(1.0 / pic["frame"])       # in a slide show that is no frame at all, and then every slide came in on a cut
         normal = float(np.median(pic["change"][max(1, first - back): first] or [0]))
         came_in_on_a_cut = pic["change"][first] >= limits["cut_times_normal_motion"] * max(normal, 1.0)
         if not came_in_on_a_cut and not stopped_in_one_step(pic["change"], first, limits):
@@ -232,8 +242,10 @@ def check_captions(cues, broken, video_end, sound, limits):
             found.append(finding("caption_layout", "fault", "a caption line is too long", c["start"], c["end"],
                                  caption_number=n, characters=widest, limit_characters=limits["caption_max_chars_per_line"]))
     good.sort(key=lambda c: c["start"])
-    for a, b in zip(good, good[1:]):
-        if b["start"] < a["end"]:
+    for n, a in enumerate(good):
+        for b in good[n + 1:]:                 # a long one can still be up when the third or fourth comes
+            if b["start"] >= a["end"]:
+                break
             found.append(finding("caption_overlap", "fault", "two captions are up at the same time", b["start"], min(a["end"], b["end"]),
                                  first_caption=a["number"], second_caption=b["number"], overlap_s=round(min(a["end"], b["end"]) - b["start"], 2)))
     if sound is not None:
