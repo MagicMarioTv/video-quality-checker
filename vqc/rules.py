@@ -204,7 +204,7 @@ def check_loudness(sound, limits):
         sure = peak > round(limit + limits["true_peak_meter_error_db"], 2)
         found.append(finding("true_peak", "fault" if sure else "person",
                              "the loudest peak is over the limit" if sure else "the loudest peak is over the limit, but by less than the meter's own error",
-                             true_peak_dbtp=peak, limit_dbtp=limit, meter_error_db=limits["true_peak_meter_error_db"]))
+                             true_peak_dbtp=peak, limit_dbtp=limit, over_by_db=round(peak - limit, 2), meter_error_db=limits["true_peak_meter_error_db"]))
     return found
 
 

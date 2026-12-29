@@ -154,7 +154,7 @@ Needs Python, `numpy`, and `ffmpeg` with `ffprobe` on the path. `Pillow` and `av
 ```
 python clips/make_clips.py                 # make the 82 test clips (about 250 MB, a few minutes)
 python clips/verify_clips.py dev           # check the clips hold what the key says
-python -m unittest                         # 48 free tests
+python -m unittest                         # 62 free tests
 python eval/score.py dev --workers 4       # score the practice set
 python -m vqc.run clips/media/dev --out work --leave   # check a folder of videos, free
 ```

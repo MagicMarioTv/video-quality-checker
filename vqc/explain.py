@@ -60,12 +60,18 @@ def clock(t):
     return f"{int(t // 60):02}:{t % 60:05.2f}"
 
 
+# Three names that the model once read the wrong way, and what it gets to read instead. The reports keep the short ones.
+# "characters" beside a caption number reads like the whole caption, but it is the longest line in it.
+# "first caption 10, second caption 9" reads like a mix up, but caption 10 really was up first.
+CLEARER = {"characters": "characters_in_longest_line", "first_caption": "caption_on_screen_first",
+           "second_caption": "caption_that_came_on_during_it"}
+
+
 def facts(f):
     """What the model is told about one finding."""
-    # "characters" beside a caption number reads like the whole caption, but it is the longest line in it.
-    measured = {"characters_in_longest_line" if k == "characters" else k: v for k, v in f["measured"].items()}
-    out = {"id": f["id"], "problem": NAMES[f["type"]], "verdict": VERDICTS[f["verdict"]], "what_was_seen": f["why"],
-           "measured": measured}
+    seen = f["why"] + (", and it is not known if anyone speaks" if f["type"] == "caption_gap" else "")
+    out = {"id": f["id"], "problem": NAMES[f["type"]], "verdict": VERDICTS[f["verdict"]], "what_was_seen": seen,
+           "measured": {CLEARER.get(k, k): v for k, v in f["measured"].items()}}
     if f["start"] is not None:
         out["starts_at"], out["ends_at"] = clock(f["start"]), clock(f["end"])
     return out
@@ -93,6 +99,35 @@ SPLIT_ADVICE = re.compile(r"\b(?:split|splitting|break|breaking|broken|divide|di
                           r"\b(?:into|across|onto|over|on|to|between) (?:two|2)(?: or more)?(?: \w+)? (?:lines|captions|parts)\b", re.I)
 
 
+# For these two the numbers alone don't say what is wrong. If the model's words don't either, code says it first.
+SAYS_IT = {"loudness": r"\btoo (?:loud|quiet)\b",
+           "true_peak": r"\b(?:over|above|exceed\w*|higher than|past)\s+(?:by\b|-?\d|(?:(?:the|its)\s+)?(?:(?:allowed|peak|-?\d[\d.]*(?:\s*dBTP)?)\s+)?(?:limit|maximum)\b)"}
+
+
+def says_the_opposite(f, explanation):
+    """Too loud about a file that is too quiet, or a peak under the limit when it is over. "Not too loud but too quiet" is fine."""
+    if f["type"] == "true_peak":
+        sure = [s for s in re.split(r"(?<=[.!?])\s", explanation) if not re.search(r"\b(?:whether|if|may|might|could)\b", s, re.I)]
+        return any(re.search(r"\b(?:is|stays|sits|remains) (?:still |just |well )?(?:under|below|within)\b.{0,25}\blimit\b", s, re.I) for s in sure)
+    said = {words.lower() for words in re.findall(SAYS_IT["loudness"], explanation, re.I)}
+    return f["type"] == "loudness" and bool(said) and not any(words in f["why"] for words in said)
+
+
+def takes_the_meter_error(f, explanation):
+    """The meter can be wrong by 0.3 dB. That says nothing about how far the peak is over the limit."""
+    if f["type"] != "true_peak" or f["measured"].get("over_by_db") == f["measured"]["meter_error_db"]:
+        return False
+    error = re.escape(str(f["measured"]["meter_error_db"]))
+    return bool(re.search(rf"\b(?:difference (?:of|is)|(?:over|above|exceed\w*)\b(?:(?!\. ).){{0,40}}?\bby) (?:only |just |about )?{error}(?!\d)", explanation, re.I))
+
+
+def with_first_sentence(f, explanation):
+    """The file measures -25.8 LUFS becomes: The file is too quiet overall. The file measures -25.8 LUFS"""
+    if f["type"] not in SAYS_IT or re.search(SAYS_IT[f["type"]], explanation, re.I):
+        return explanation
+    return f"{f['why'][0].upper()}{f['why'][1:]}. {explanation}"
+
+
 def problems_with(answer, findings):
     """Check the model's answer against the measurements. An empty list means it passes."""
     problems = []
@@ -110,6 +145,10 @@ def problems_with(answer, findings):
             problems.append(f"{e['id']} uses numbers that were not measured: {sorted(invented)}")
         if not e["explanation"].strip() or not e["next_step"].strip():
             problems.append(f"{e['id']} has an empty part")
+        if says_the_opposite(by_id[e["id"]], e["explanation"]):
+            problems.append(f"{e['id']} says it the wrong way round: {by_id[e['id']]['why']}")
+        if takes_the_meter_error(by_id[e["id"]], e["explanation"]):
+            problems.append(f"{e['id']} takes the meter's error for how far the peak is over the limit")
         if by_id[e["id"]]["verdict"] == "person" and re.search(r"\b(is|was) a fault\b", text.lower()):
             problems.append(f"{e['id']} calls it a fault, but a person decides that")
     return problems
@@ -179,7 +218,7 @@ def explain(findings, ask, spending):
     if sorted(e["id"] for e in answer["entries"]) == sorted(by_id):
         for e in answer["entries"]:
             if not problems_with({"entries": [e]}, [by_id[e["id"]]]):
-                kept[e["id"]] = {"explanation": e["explanation"], "next_step": e["next_step"]}
+                kept[e["id"]] = {"explanation": with_first_sentence(by_id[e["id"]], e["explanation"]), "next_step": e["next_step"]}
     if problems:
         spending["last_problems"] = problems
         spending.setdefault("rejected", []).append({"why": "; ".join(problems), "text": text})
